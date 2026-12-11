@@ -94,3 +94,15 @@ Before source edits:
 2. Define the focus-view entry/exit gesture without colliding with the existing contract.
 3. Complete a page-by-page old-to-new screen mapping for PART, FX, MIX, PERF, GEN, SEQ, SONG, and GLOBAL.
 4. Only then begin the first UI source prototype.
+
+## Confirmed encoder hardware constraint
+
+The four parameter encoders are rotation-only controls. They do not provide a press/click action. Do not implement, document, or depend on encoder-press navigation.
+
+### Focus-view access
+
+- The focused parameter view remains part of the approved screen design.
+- It must be entered and exited through an existing button or button combination, never by pressing an encoder.
+- Preserve all existing button actions, including press/release-sensitive behavior and modifier combinations.
+- The exact gesture is intentionally not assigned in this document. Select it only after comparing candidate gestures against the complete existing button contract; if no collision-free gesture exists, use an explicit on-screen selection/navigation path rather than repurposing a shortcut.
+- The four encoder rotations continue editing their mapped parameters. Focus mode changes presentation only, not parameter mapping or sound behavior.
