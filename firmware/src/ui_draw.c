@@ -3515,10 +3515,13 @@ static void draw_focus_parameter(uint32_t p)
     } else {
         val = vp_get(p);
     }
-    if (p < NPAR)
+    if (p < NPAR) {
         put_str(nm, par_name(p), sizeof nm);
-    else
+        if (!nm[0])
+            card_name(nm, sizeof nm, p);
+    } else {
         card_name(nm, sizeof nm, p);
+    }
     card_value(value, sizeof value, p, val);
     card_value(lo, sizeof lo, p, mn);
     card_value(hi, sizeof hi, p, mx);
