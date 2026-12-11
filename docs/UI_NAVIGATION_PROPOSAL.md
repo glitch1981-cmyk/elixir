@@ -46,6 +46,25 @@ This is a layout target to prototype, not permission to change the renderer imme
 
 Important semantic differences must be respected: XOX uses PRESETS to cue a pattern, while Elixir uses PRESETS for its kit/sound browser. In Elixir, ALGORITHM already selects the track and SELECT already pages through controls. Preserve those meanings.
 
+## Priority order: sound-shaping functions first
+
+The main functional navigation must put the controls that directly create, shape, process, or mix the sound before arrangement and utility functions. HOME remains the landing/overview screen, but it must not push sound controls deeper into the menu.
+
+**Proposed order of functional sections:**
+
+1. **PART / SOUND — sound source and synthesis.** Model, oscillator, FM, transient/click, filter, shape, insert FX, amp envelope, gate, modulation envelope, velocity, LFOs, random-per-hit, cross-mod/choke, and voice sends. This is where the sound itself is created and its timbre is changed.
+2. **FX — effect processing.** Reverb, FX bus, delay, dirt, DJ filter/ring, compressor, sidechain, and effect routing. These controls add or change audible processing.
+3. **MIX — sound balance and sends.** Track volume, pan, FX send, delay send, and reverb send. These controls change the final balance and how much each voice feeds the effects.
+4. **PERF — live sound transformation.** Performance pages, spells, wander, global modulation, LFOs, macros, and links. Keep this near the sound controls because it can alter sound and modulation in real time.
+5. **GEN — note/groove generation.** Track behavior, generator, Euclid/Grids actions, melody, scale, groove, bounce, and time stretch. These affect musical material and timing rather than the core sound engine.
+6. **SEQ — step and event editing.** Step, trigger, ratchet, and locks. Keep all existing automation/parameter locks available.
+7. **HOME / PATTERN / SONG — arrangement and navigation.** Pattern overview, pattern operations, song rows, repeats, and Roads.
+8. **GLOBAL — system and project utilities.** MIDI, USB, device, remote, morph configuration, buttons/kits, save/load, recording options, diagnostics, and about.
+
+**Important distinction:** a function belongs near the beginning when it directly changes the sound, adds processing, changes the mix, or applies real-time modulation. Pattern/song management, transport, and system settings remain accessible, but should not take priority over sound design in the functional navigation.
+
+The current HOME screen can remain the power-on/overview screen. This order defines the visible functional menu and navigation priority, not a requirement to change the boot screen or existing hardware shortcuts.
+
 ## Proposed Elixir screen families
 
 These are navigation groupings over existing Elixir modes, not new audio-engine modes.
