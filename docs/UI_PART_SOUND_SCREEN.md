@@ -150,3 +150,15 @@ The current branch source confirms:
 - The current firmware already tracks the last turned card in `ui.hot` (1..4) and its timestamp in `ui.hot_ms`; `knob_turn()` sets these on encoder rotation, and the highlight expires after 1200 ms. This is an existing, non-conflicting signal for a transient parameter-detail view.
 - Recommended implementation: in SOUND mode only, use the existing `ui.hot` selection to temporarily replace the central contextual body with focused parameter details while a knob is being turned. Keep the four bottom cards visible and unchanged; encoder rotation continues editing the same parameter. When the existing 1200 ms highlight expires, restore the original contextual body. No new button gesture or encoder press is required.
 - Before implementing, verify that the focused detail can be rendered from the same resolved parameter metadata used by the cards, including actual name, value, min/max and units where available. Preserve SOUND visualizer and step-strip state by making the temporary body a redraw-only presentation state.
+
+
+### Focused SOUND parameter view — implementation pass (2026-12-12)
+
+- Added a transient detail view to the existing SOUND body. It is activated only by a valid encoder turn made while SOUND is active; turns in other modes cannot trigger it.
+- The selected parameter is resolved from the same four entries returned by `page_params()`, preserving the existing left-to-right encoder mapping.
+- The detail panel shows the full parameter name from the existing parameter metadata, the current formatted value, the actual formatted minimum/maximum, and a range indicator. If a step lock is being edited, the displayed value reflects that lock.
+- The four parameter cards remain visible and unchanged. The detail view replaces only the central SOUND visualizer temporarily; the SOUND crumbs and step strip retain their existing draw paths.
+- The existing 1.2-second hot-card timeout now forces a redraw when it expires, restoring the normal SOUND visualizer.
+- No button gestures, encoder press behavior, parameter mapping, sound engine, or persistence format were changed.
+- Source changes: `firmware/src/ui.c` and `firmware/src/ui_draw.c`.
+- Verification: source edits and branch diff were checked on `ui-cleanup`. No GitHub Actions run was available for the pushed commits (the repository workflow is tag-triggered), and no local firmware build or hardware test has been performed. Treat this as source implementation pending compilation and device verification.
