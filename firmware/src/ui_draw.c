@@ -2005,7 +2005,7 @@ static void draw_sound(int32_t y0)
 {
     uint16_t pp[4];
     (void)y0;
-    if (!ux_still && ui.hot && ui.hot <= 4u) {
+    if (!ux_still && ui.hot_sound && ui.hot && ui.hot <= 4u) {
         page_params(pp);
         if (pp[ui.hot - 1u] != VP_NONE) {
             draw_focus_parameter(pp[ui.hot - 1u]);
