@@ -119,6 +119,53 @@ CONFIG currently has 17 linear pages spanning unrelated categories.
 
 Keep all four existing sets and all 30 pages. Borrow XOX's persistent orientation and live feedback so the performer can see the active set, page, selected track, and active performance effects without guessing.
 
+## Approved screen standard: XOX layout + LXR-style parameter editing
+
+**Status:** approved direction for implementation. This section extends the XOX navigation proposal; it does not authorize changes to audio/DSP behavior.
+
+The screen must combine XOX's clear screen hierarchy with the focused parameter-editing approach discussed from the Erica Synths LXR-02.
+
+### Ordinary parameter page
+
+- Keep four simultaneously visible parameter controls, ordered left-to-right to match the four physical encoders.
+- Each control must show a short readable name and its current value; show units or a range cue where they help interpretation.
+- Keep the selected part/track, current section/page, and essential pattern/transport context visible.
+- Use consistent spacing, typography, and value alignment so the four controls can be scanned quickly.
+- Changing an encoder must provide immediate visual feedback without forcing a full-screen redraw.
+
+### Focused parameter view
+
+- Provide a focused view for the currently selected parameter, with a substantially larger value/readout and its full descriptive name.
+- Preserve the parameter's actual range, units, scaling, and encoder behavior; this is a display/navigation change, not a remapping of sound controls.
+- Show enough context to identify the owning part, section, and parameter page.
+- Returning from focus view must restore the exact previous page, selected parameter, and editing context.
+- The entry/exit gesture must be chosen only after the existing button-down/button-up and modifier behavior has been mapped. Do not silently repurpose a hardware shortcut.
+
+### Contextual parameter pages
+
+- Page contents follow the selected instrument/voice and functional section; irrelevant controls are not shown as empty placeholders.
+- Preserve the existing Elixir parameter arrays, page availability rules, value ranges, locks, automation, and preset/save behavior.
+- Keep sound creation and shaping first, followed by FX, MIX, and real-time performance controls, as defined above.
+- Deep or infrequently used controls may be reached through contextual lists, but every existing function must retain a documented access path.
+
+### Visual and firmware constraints
+
+- XOX remains the visual/layout foundation; LXR-02 informs parameter focus and encoder-oriented editing, not a wholesale copy of its interface or hardware mapping.
+- Keep the 240×240 display and Elixir's partial-redraw architecture. Invalidate only the regions that actually change.
+- Keep the four-encoder strip consistent across ordinary parameter pages; focused view may enlarge the active parameter while retaining clear encoder feedback.
+- Do not change DSP, synthesis/effect algorithms, parameter storage, sequence/generator behavior, project formats, or save formats as part of this UI stage.
+- No existing mode, parameter, shortcut, or screen family is to be removed as a shortcut to simplification.
+
+### Acceptance checks for this standard
+
+- Four visible controls map unambiguously to the four encoders.
+- Focus view displays the correct full parameter name/value and returns to the same editing context.
+- All values and ranges match the original Elixir parameter definitions.
+- Track/part, section/page, and essential transport/pattern context remain legible.
+- Existing button shortcuts, modifier behavior, and parameter access paths remain available.
+- Partial redraw behavior remains intact; no unnecessary full-screen redraw is introduced.
+
+
 ## Implementation sequence
 
 1. Approve this screen-family map and the control-role rules.
