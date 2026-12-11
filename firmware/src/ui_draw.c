@@ -3528,15 +3528,15 @@ static void draw_focus_parameter(uint32_t p)
     put_str(slot, "KNOB ", sizeof slot);
     put_int(slot + 5, (int32_t)k + 1);
     cv_begin(240, SOUND_VIZ_H - CRUMB_H, T_BG);
-    cv_rrect(8, 8, 224, 96, 7, T_SURF, T_BG);
-    cv_text_in(18, 16, 204, &AF_S, slot, T_THEME, T_SURF);
-    cv_text_fit(18, 34, &AF_M, nm, T_TEXT, T_SURF, 204);
-    cv_text_fit(18, 52, &AF_L, value, lock ? T_ACCENT : T_THEME, T_SURF, 204);
-    cv_text_in(18, 84, 204, &AF_S, range, T_MID, T_SURF);
+    cv_rrect(8, 4, 224, 88, 7, T_SURF, T_BG);
+    cv_text_in(18, 10, 204, &AF_S, slot, T_THEME, T_SURF);
+    cv_text_fit(18, 27, &AF_M, nm, T_TEXT, T_SURF, 204);
+    cv_text_fit(18, 43, &AF_L, value, lock ? T_ACCENT : T_THEME, T_SURF, 204);
+    cv_text_in(18, 73, 204, &AF_S, range, T_MID, T_SURF);
     if (mx > mn) {
         int32_t w = (int32_t)((val - mn) * 188u / (mx - mn));
-        cv_rect(18, 111, 188, 3, T_LINE);
-        cv_rect(18, 111, w, 3, lock ? T_ACCENT : T_THEME);
+        cv_rect(18, 88, 188, 3, T_LINE);
+        cv_rect(18, 88, w, 3, lock ? T_ACCENT : T_THEME);
     }
     cv_blit(0, BODY_Y + CRUMB_H);
 }
