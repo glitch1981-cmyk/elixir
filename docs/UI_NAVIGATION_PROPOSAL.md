@@ -1,0 +1,108 @@
+# UI Navigation Proposal — XOX foundation for Elixir
+
+**Status:** proposal for review. No firmware source changes are included in this document.
+
+## Reference
+
+Use the XOX UI as the visual and interaction foundation:
+
+- Repository: https://github.com/nzbrian/main_fm1-x0x
+- Reference branch: `main`
+- Reference snapshot: `00bff73d6f8c0d5e5cf8c44314d0531efe0e8e62`
+- UI implementation: `firmware/src/app/ui.c`
+- UI design note: `docs/plans/2026-10-03-ui.md`
+
+The reference contributes the screen grammar and organization, not its sound engine or feature set.
+
+## What to adopt from XOX
+
+1. **One consistent navigation grammar:** ALGORITHM selects the part/track; SELECT moves through pages or list rows; the four knobs always edit the four visible values.
+2. **Persistent four-knob strip:** keep the four parameter cards visible and predictable on every ordinary screen.
+3. **Clear screen families:** HOME, PART, GEN, FX, MIX, GLOBAL, SONG, PERF, and SEQ.
+4. **Contextual lists:** open deeper settings and less-used functions from the current screen instead of exposing every submenu in the main navigation.
+5. **Strong orientation:** always show the current screen, page position, selected track, pattern/kit context, tempo, and transport state.
+6. **Immediate feedback:** show which knob/parameter changed and confirm important button actions.
+7. **Safe destructive actions:** ask before clearing, replacing, or resetting data.
+
+## What must remain Elixir-specific
+
+- Keep every Elixir sound engine, effect, generator, sequencer function, modulation system, preset/library function, and project feature.
+- Keep Elixir's existing physical controls and their useful shortcuts. Do not copy XOX's button assignments blindly.
+- Keep the Elixir parameter arrays, values, ranges, automation/locks, and save formats unchanged.
+- Keep the 240×240 screen and the existing partial-redraw architecture.
+- Do not import XOX audio/DSP code as part of UI work.
+
+Important semantic differences must be respected: XOX uses PRESETS to cue a pattern, while Elixir uses PRESETS for its kit/sound browser. In Elixir, ALGORITHM already selects the track and SELECT already pages through controls. Preserve those meanings.
+
+## Proposed Elixir screen families
+
+These are navigation groupings over existing Elixir modes, not new audio-engine modes.
+
+| XOX family | Elixir content to organize there | Notes |
+|---|---|---|
+| HOME | HOME and PATTERN | Main pattern/track overview and pattern selection. Preserve the existing pattern operations. |
+| PART | SOUND and KEYS | Sound pages remain grouped by EDIT, ENV, SEL, and LFO; track selection remains ALGORITHM. |
+| GEN | EUCLID track/generator pages | Keep TRACK, GENERATOR, ACTION, MELODY, SCALE, GROOVE, BOUNCE, and TIME STRETCH. |
+| SEQ | STEP pages | Keep STEP, TRIG, RATCHET, and LOCKS. |
+| FX | Effect processing and routing | Keep reverb, FX bus, delay, dirt, master filter, compressor, sidechain, and routing. |
+| MIX | MIXER | Own channel levels, pan, and editable per-track FX/delay/reverb sends. |
+| GLOBAL | CONFIG, SAVE/LOAD, RECOPT | Use a structured list for system, MIDI, USB, remote, morph, buttons, project, and recording settings. |
+| SONG | SONG | Keep song rows, patterns, repeat, and Roads controls. |
+| PERF | PERF | Keep all 30 pages and the four sets: PERFORM, SPELLS, WANDER, GLOBAL MOD. Make the active set and page position explicit. |
+
+The existing Elixir mode IDs can remain internal. This proposal concerns what the user sees and how the existing modes are reached.
+
+## Candidate navigation behavior
+
+- Keep direct hardware entry points already useful in Elixir: FX, SEQ, ARP/PERF, GLO/MIX/GLOBAL, and SAVE.
+- Keep ALGORITHM as track selection and SELECT as page/list movement.
+- Keep PRESETS as the Elixir preset/kit browser.
+- Keep the four knobs mapped to the four visible cards.
+- Use contextual lists for deep settings and rarely used actions. In SOUND, preserve the current EDIT/ENV/SEL/LFO group behavior; elsewhere, SEL can be evaluated as the contextual list/action key.
+- Use HOME to leave a contextual list/dialog and return to the appropriate parent screen, while preserving a predictable route to HOME, PATTERN, and SONG.
+- Preserve existing modifier shortcuts unless a complete replacement mapping is documented and tested.
+
+Exact button timing and any dual-role behavior are not approved by this proposal. They must be mapped against `button_down()` / `button_up()` before implementation.
+
+## Specific design decisions to resolve
+
+### FX and MIX ownership
+
+Elixir currently exposes the same FX, delay, and reverb send parameters in both FX and MIXER.
+
+XOX offers a useful model: FX can communicate effect behavior and show a send overview, while MIX owns channel-level send adjustment.
+
+**Proposal:** MIX becomes the primary editable home for per-track sends. FX retains a clear send overview/visualization and all effect-processing controls. Do not remove the current FX send pages until an equivalent, tested access path is implemented.
+
+### GLOBAL organization
+
+CONFIG currently has 17 linear pages spanning unrelated categories.
+
+**Proposal:** present a short GLOBAL index (MIDI, USB, device, remote, morph, buttons, project/save, recording, diagnostics/about). Selecting a category opens the existing Elixir parameter pages. No setting is deleted or moved in storage.
+
+### SOUND deep access
+
+**Proposal:** keep the four existing sound groups visible and familiar. Add a clear list of the current voice's pages/parameters as a deep-access path, following XOX's contextual list pattern. The existing section order and parameter mappings remain intact in the first pass.
+
+### PERF organization
+
+Keep all four existing sets and all 30 pages. Borrow XOX's persistent orientation and live feedback so the performer can see the active set, page, selected track, and active performance effects without guessing.
+
+## Implementation sequence
+
+1. Approve this screen-family map and the control-role rules.
+2. Create a page-by-page mapping from every current Elixir page to its proposed family/list entry.
+3. Design static screen layouts for HOME, PART, GEN/SEQ, FX/MIX, GLOBAL, SONG, and PERF.
+4. Implement one screen family at a time, UI-only, with a commit after each completed and checked stage.
+5. Verify all old parameter access paths, encoder mappings, button shortcuts, dialogs, and partial redraw behavior.
+6. Build and run tests; report physical-device validation separately.
+
+## Acceptance criteria
+
+- XOX-style visual hierarchy and navigation clarity.
+- All Elixir functions remain available.
+- No DSP, engine, sequencer, generator, effect-processing, parameter-range, or save-format changes.
+- No silent loss of a control path: every moved function has a documented replacement path.
+- Existing physical controls remain useful and consistent.
+- Every completed stage is committed and verified before moving on.
+
