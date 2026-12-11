@@ -140,3 +140,13 @@ The current branch source confirms:
 - Commit: `6ab394a68102df15d2a29d2a2986a16b2ae7497d`.
 - Build status: not verified in this pass; no push-triggered GitHub Actions run was returned. Do not treat this source edit as a firmware build or hardware test.
 - Focused parameter view remains a separate next step. Its entry/exit control must be selected only after checking the complete existing button press/release and modifier behavior; encoder press is not available.
+
+
+### Control audit — 2026-12-12
+
+- Audited `button_down()`, `button_up()`, and the panel edge dispatch in `ui_input()`.
+- No dedicated free button or safe existing chord was found for a persistent Focus View toggle. Existing controls already have mode, modifier, transport, save/load, performance, and hold/release behavior.
+- Do not repurpose `OCT-` / SHIFT, `OCT+` / COPY, `GLO`, `HOME`, `EDIT`, `ENV`, `SEL`, `LFO`, `FX`, `SEQ`, `ARP`, or `SAVE`.
+- The current firmware already tracks the last turned card in `ui.hot` (1..4) and its timestamp in `ui.hot_ms`; `knob_turn()` sets these on encoder rotation, and the highlight expires after 1200 ms. This is an existing, non-conflicting signal for a transient parameter-detail view.
+- Recommended implementation: in SOUND mode only, use the existing `ui.hot` selection to temporarily replace the central contextual body with focused parameter details while a knob is being turned. Keep the four bottom cards visible and unchanged; encoder rotation continues editing the same parameter. When the existing 1200 ms highlight expires, restore the original contextual body. No new button gesture or encoder press is required.
+- Before implementing, verify that the focused detail can be rendered from the same resolved parameter metadata used by the cards, including actual name, value, min/max and units where available. Preserve SOUND visualizer and step-strip state by making the temporary body a redraw-only presentation state.
