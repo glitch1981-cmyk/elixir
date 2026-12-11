@@ -159,6 +159,7 @@ static struct {
     uint8_t force;
     uint32_t keys;                   /* the keys as last seen (releases) */
     uint8_t hot;                     /* the card last turned (1..4), 0 none */
+    uint8_t hot_sound;                /* the last encoder turn was on a SOUND page */
     uint32_t hot_ms;
     uint32_t knob_ms[4];
     uint32_t dest_ms;                /* 0.25.2: a global LFO's DEST last turned (its name shown a while: dest_p) */
@@ -2610,6 +2611,7 @@ static void knob_turn(uint32_t k, int32_t n)
         vp_set(p, (uint32_t)clamp32(v * 100, (int32_t)mn, (int32_t)mx));
         ui.knob_ms[k] = fm1_ms;
         ui.hot = (uint8_t)(k + 1u);
+        ui.hot_sound = ui.mode == M_SOUND;
         ui.hot_ms = fm1_ms;
         return;
     }
@@ -2619,6 +2621,7 @@ static void knob_turn(uint32_t k, int32_t n)
     }
     ui.knob_ms[k] = fm1_ms;
     ui.hot = (uint8_t)(k + 1u);
+    ui.hot_sound = ui.mode == M_SOUND;
     ui.hot_ms = fm1_ms;
     if ((ui.copy || ca_rm) && ui.mode == M_SOUND && ui.held_step < 0 && !ui.sb_open && !ui.kb_open &&
         !ca_isout(ui.track)) {
@@ -4350,6 +4353,7 @@ static void ui_input(void)
     }
     if (ui.hot && fm1_ms - ui.hot_ms > 1200u) {
         ui.hot = 0;
+        ui.hot_sound = 0;
         ui.force = 1;
     }
     if (ui.mk_pend && fm1_ms - ui.mk_ms >= MK_REST_MS) {   /* 1.4: the Morph kit knob at rest: its kit loads */
