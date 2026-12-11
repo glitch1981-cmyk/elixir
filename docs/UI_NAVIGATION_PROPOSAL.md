@@ -24,6 +24,18 @@ The reference contributes the screen grammar and organization, not its sound eng
 6. **Immediate feedback:** show which knob/parameter changed and confirm important button actions.
 7. **Safe destructive actions:** ask before clearing, replacing, or resetting data.
 
+## Candidate screen layout
+
+The XOX v2 design note uses three bands on the 240×240 display:
+
+- Header: 20 px.
+- Main content: 144 px.
+- Four-knob strip: 76 px.
+
+Elixir currently uses four bands: header 24 px, title 20 px, body 128 px, and knob cards 68 px. The proposed visual direction is to bring the title/page identity into a compact XOX-style header and give more space to the main content and four-knob strip.
+
+This is a layout target to prototype, not permission to change the renderer immediately. The prototype must prove that Elixir's track/pattern/kit/morph/tempo/transport indicators remain readable, and that the step grid, FX visualizers, PERF custom screens, CONFIG diagnostics, and four parameter cards still fit. If the 20 px header is too crowded, keep a two-line header rather than hiding required status information.
+
 ## What must remain Elixir-specific
 
 - Keep every Elixir sound engine, effect, generator, sequencer function, modulation system, preset/library function, and project feature.
