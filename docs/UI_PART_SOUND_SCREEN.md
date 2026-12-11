@@ -127,3 +127,16 @@ The current branch source confirms:
 - Conditional parameters and unavailable slots remain correctly handled.
 - Partial redraw remains in use; ordinary encoder changes do not force a full-screen redraw.
 - Build and relevant tests are run before claiming source implementation is verified.
+
+
+## Implementation log
+
+### First source pass — 2026-12-12
+
+- Confirmed that the existing renderer already provides the approved 240 × 240 region layout: 24 px header, 20 px title, 128 px contextual body, and four 60 × 68 px parameter cards.
+- Confirmed the sound page already uses contextual crumbs, a voice-specific sound visual, and a separate 16-step strip with independent redraw.
+- Updated `firmware/src/ui_draw.c`: short parameter names now use the medium font when they fit within the card; longer names retain the compact font. Values, gauges, lock states, and active-encoder highlighting are unchanged.
+- No parameter mapping, DSP, input handling, or save data was changed.
+- Commit: `6ab394a68102df15d2a29d2a2986a16b2ae7497d`.
+- Build status: not verified in this pass; no push-triggered GitHub Actions run was returned. Do not treat this source edit as a firmware build or hardware test.
+- Focused parameter view remains a separate next step. Its entry/exit control must be selected only after checking the complete existing button press/release and modifier behavior; encoder press is not available.
