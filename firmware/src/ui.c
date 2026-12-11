@@ -4348,8 +4348,10 @@ static void ui_input(void)
         ui.kb_at = (uint16_t)(ui.kb_sel + 1u);
         ui.force = 1;
     }
-    if (ui.hot && fm1_ms - ui.hot_ms > 1200u)
+    if (ui.hot && fm1_ms - ui.hot_ms > 1200u) {
         ui.hot = 0;
+        ui.force = 1;
+    }
     if (ui.mk_pend && fm1_ms - ui.mk_ms >= MK_REST_MS) {   /* 1.4: the Morph kit knob at rest: its kit loads */
         uint32_t i = ui.mk_pend - 1u;
         ui.mk_pend = 0;
