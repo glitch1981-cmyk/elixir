@@ -201,3 +201,24 @@ This is broader than a simple SEQ/MIDI/OUT/USB/DEV/SYS grouping. The actual page
 ## Current decision
 
 This document is a source-based inventory and proposal. It is not approval to remove, merge, or remap any control. The next design decision must be made against this verified map before implementation.
+
+
+## Rendering architecture: verified constraints
+
+The display renderer is split into independent regions:
+
+- **Header:** pattern/song state, kit name, morph/keys indicators, BPM, transport and recording state.
+- **Title:** current mode/page title, track indicator, page position and contextual messages.
+- **Body:** mode-specific content, visualizers, lists, step/performance views and dialogs.
+- **Cards:** four parameter cards, each with its own cached signature.
+
+The `region()` helper skips a region when its signature has not changed, unless `ui.force` requests a refresh. The frame path draws header, title, body, then cards. A redesign must preserve these invalidation rules; changing a label or page can require invalidating both title and body/card regions.
+
+Several modes do not use a generic body renderer:
+
+- FX pages draw effect-specific visualizations; send pages reuse the mixer drawing path.
+- PERF has dedicated body renderers for SPELLS, WANDER, RUSH, TRANSPOSE, and LINKS.
+- CONFIG's LOAD diagnostics and ABOUT pages use the full body height and suppress the ordinary knob-card row.
+- SOUND has its own browser/section behavior and dynamically filtered page list.
+
+**Implementation constraint:** do not replace the frame with an unconditional full-screen redraw. Preserve region signatures, the FX visualizers, the special PERF renderers, and CONFIG's full-height pages. Re-check `ui_draw.c` after any change to title text, page count, or card placement.
