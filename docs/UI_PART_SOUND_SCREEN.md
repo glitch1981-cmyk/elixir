@@ -1,0 +1,129 @@
+# PART / SOUND — first screen specification
+
+**Status:** approved visual direction; implementation specification for the first UI prototype.  
+**Branch:** `ui-cleanup`  
+**Scope:** display/layout only. No DSP, parameter, preset, sequencer, or hardware-control changes.
+
+## Design intent
+
+Use XOX's clear screen hierarchy and persistent four-control layout, with LXR-02-style parameter names and focused value editing. Keep Elixir's existing sound groups, page order, contextual parameter availability, and encoder mappings.
+
+The four physical parameter encoders are rotation-only. Each continues to edit the parameter in its corresponding left-to-right slot. No interaction depends on encoder press.
+
+## Standard PART / SOUND page
+
+The concept sketch is a 240 × 240 display. It is deliberately aligned to the existing renderer's four horizontal regions:
+
+- Header: y=0..23 (24 px).
+- Page title/context: y=24..43 (20 px).
+- Main content: y=44..171 (128 px).
+- Four parameter cards: y=172..239 (68 px).
+
+The existing renderer already uses these dimensions and independently invalidates the header, title, body, and each of the four cards. Preserve this architecture.
+
+### Schematic
+
+```text
+┌────────────────────────────────────────┐ 0
+│ P01  KIT / PATTERN       124 BPM  ▶ REC│ Header 24
+├────────────────────────────────────────┤ 24
+│ TRACK 1     PART / SOUND   OSCILLATOR 1/2│ Title 20
+├────────────────────────────────────────┤ 44
+│                                        │
+│          MAIN SOUND CONTENT            │
+│                                        │ Body 128
+│  Context-specific visual / information │
+│  Only show controls relevant to voice  │
+│                                        │
+├──────────┬──────────┬──────────┬────────┤ 172
+│ KNOB 1   │ KNOB 2   │ KNOB 3   │ KNOB 4 │
+│ WAVE     │ DETUNE   │ MIX      │ SUB    │
+│ SAW      │ 32       │ 84       │ 56     │
+│ ━━━━━    │ ━━━      │ ━━━━━━   │ ━━━━   │
+└──────────┴──────────┴──────────┴────────┘ 240
+   60 px      60 px      60 px      60 px
+```
+
+Values and parameter names in this sketch are illustrative only. Actual names, values, units, and ranges must come from the selected Elixir voice and its existing parameter metadata. Do not hard-code the example values.
+
+### Four parameter cards
+
+- Keep four cards in one horizontal row, one per physical encoder; do not use a 2×2 grid.
+- Preserve the existing 60 × 68 px card geometry and card-level partial redraw.
+- Show a concise readable name and current value.
+- Show the existing range gauge when the parameter has a meaningful numeric range.
+- Retain existing lock/Control-All/idle states and their visual distinction.
+- Keep the active encoder indication.
+- Do not invent a universal 0–127 range: display the parameter's real range/units.
+
+### Main content
+
+The main 128 px region is contextual to the selected sound page and voice. It may show a compact visual, parameter context, or useful explanatory detail, but must not duplicate the four card values unnecessarily. Do not remove existing sound-page information or model-specific behavior merely to make the screen cleaner.
+
+The current EDIT, ENV, SEL, and LFO groups and the existing SOUND page navigation remain intact in the first pass.
+
+## Focused parameter presentation
+
+A focused view is an alternate presentation of the currently selected parameter, not a new parameter mapping.
+
+```text
+┌────────────────────────────────────────┐
+│ P01  KIT / PATTERN       124 BPM  ▶ REC│
+├────────────────────────────────────────┤
+│ TRACK 1          OSCILLATOR / DETUNE    │
+├────────────────────────────────────────┤
+│                                        │
+│                 DETUNE                 │
+│                                        │
+│                  32                    │
+│                                        │
+│              RANGE 0–127               │
+│          ━━━━━━━━━━━                   │
+│                                        │
+│       ROTATE ENCODER 2 TO CHANGE       │
+│                                        │
+├──────────┬──────────┬──────────┬────────┤
+│ WAVE     │ DETUNE   │ MIX      │ SUB    │
+│ SAW      │ 32       │ 84       │ 56     │
+│ ━━━━━    │ ━━━      │ ━━━━━━   │ ━━━━   │
+└──────────┴──────────┴──────────┴────────┘
+```
+
+- Show the full parameter name, current value, actual range, and units where applicable.
+- Keep track/voice and sound-page context visible.
+- Keep the four encoder cards visible and in the same order, so the user never loses the mapping.
+- Rotating the corresponding encoder changes the same underlying parameter exactly as on the ordinary page.
+- Returning from focus restores the exact previous sound page and selection.
+- Focus entry/exit must use a collision-free existing button action or a clear on-screen navigation path. Do not repurpose a shortcut until the complete press/release and modifier map proves it safe.
+- Do not depend on encoder press.
+
+## Source-grounded constraints
+
+The current branch source confirms:
+
+- `ui_draw.c` defines `HDR_H=24`, `TITLE_H=20`, `BODY_Y=44`, `BODY_H=128`, `CARD_Y=172`, and `CARD_H=68`.
+- The four cards are drawn independently by `draw_cards()`; each card is 60 px wide and has its own redraw signature.
+- The existing card renderer already supports parameter labels, values, range gauges, active-encoder highlighting, lock indication, and unavailable/idle states.
+- `ui.c` maps sound parameters through `LXR_PAGES`, `lxr_knob()`, `sect_par_raw()`, and `sect_par()`. In particular, the filter's first page has a deliberate encoder order. These mappings must remain authoritative.
+- Some sound parameters/pages are conditional on the selected voice/model. Never show a placeholder as an editable parameter when the source marks that slot unavailable.
+
+## First implementation sequence
+
+1. Prototype the standard PART / SOUND layout using the existing geometry and card renderer.
+2. Keep the current page title, selected track, pattern/kit, tempo, transport, and recording status readable.
+3. Improve labels/value legibility only where it does not break the 60 × 68 card constraints.
+4. Verify all four encoder-to-parameter mappings for representative voices and every sound group, especially the FILTER order and model-dependent empty slots.
+5. Verify step-lock editing, Control All, morph editing, and partial redraw.
+6. Only after the standard page is stable, implement the focused presentation and its safe entry/exit path.
+7. Commit this screen family separately before moving to FX.
+
+## Acceptance criteria
+
+- No change to sound or parameter behavior.
+- No lost or remapped sound pages or shortcuts.
+- Four rotary encoders continue editing the four displayed slots left-to-right.
+- No encoder-press dependency.
+- Track, page, kit/pattern, tempo, and transport context remain legible.
+- Conditional parameters and unavailable slots remain correctly handled.
+- Partial redraw remains in use; ordinary encoder changes do not force a full-screen redraw.
+- Build and relevant tests are run before claiming source implementation is verified.
