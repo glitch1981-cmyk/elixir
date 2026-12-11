@@ -3537,7 +3537,11 @@ static void draw_card(uint32_t k, uint32_t p)
             fg = T_INK;
         }
         cv_rrect(2, 2, 56, CARD_H - 6, 5, bg, T_BG);
-        cv_text_in(2, 8, 56, &AF_S, nm, hot ? T_INK : T_MID, bg);
+        {
+            int label_big = text_w(&AF_M, nm) <= 52;
+            cv_text_in(2, label_big ? 6 : 8, 56, label_big ? &AF_M : &AF_S, nm,
+                       hot ? T_INK : T_MID, bg);
+        }
         {
             int big = text_w(&AF_M, v) <= 52;
             if (big)
