@@ -248,3 +248,27 @@ Evidence:
 **Classification:** confirmed discoverability/usability gap, not a functional defect. The handler behavior is already tested in `tests/ui_test.c`; the missing part is a clear normal-state instruction.
 
 **Cosmetic-only candidate for the later plan:** add a compact MUTE hint in the normal MIXER/CONFIG context using existing text/help primitives and available screen space. Keep the OCT- overlay's SOLO wording and all handlers unchanged. Decide exact placement only after the full mode-by-mode hint audit.
+
+
+## Hint and label audit — pass 5
+
+### Areas cross-checked against input handlers
+
+- **PATTERN:** the three visible actions (COPY, PASTE, DELETE) match the OCT+/OCT- modifier paths and the pattern-page handlers. Delete opens a confirmation prompt; the prompt correctly distinguishes OCT+ confirm and OCT- keep. No mismatch found.
+- **SONG:** the body shows editable pattern rows and the current row/play position. White-key input writes the selected pattern into the current song row and advances the row; no misleading action hint was found in the inspected screen.
+- **SAVE/LOAD:** slot selection, naming controls, OCT+ save/load and OCT- + OCT+ delete labels match the corresponding input paths. Project handling has its own project confirmation flow. No mismatch found in the inspected paths.
+- **KEYS:** the normal keyboard and scale-fold views label octave/accent, track selection and grid access; these correspond to key_play, keys_fold and modifier paths. REC's note-recording message is conditional on recording while transport runs. No confirmed mismatch found.
+- **PERF:** the visible lower-line hints are state-dependent. The fallback `BLACK: MUTE / BAR KEYS: REPEAT` is used only when no special PERF subpage (DENSITY, STUTTER, LFO, MORPH, etc.) overrides it; the black-key handler toggles mute in that ordinary PERF context, and bar-key repeat is displayed alongside the repeat setting. Latch hints appear only while SHIFT is held. No confirmed mismatch found.
+- **CONFIG:** help pages are explanatory descriptions of their corresponding configuration groups; the inspected MIDI, USB mix, remote, morph and button/kit descriptions are consistent with the labels and relevant state. No confirmed mismatch found in this pass.
+- **SOUND and FX:** both use existing group crumbs and page dots to show location within the page families; SOUND also retains its step strip, and FX draws the existing page-specific visualizations. These are navigation cues rather than action instructions. Their structural consistency remains part of the broader visual hierarchy review.
+
+### Current evidence-backed finding list
+
+1. Normal MIXER/CONFIG screens do not visibly teach that track keys toggle MUTE. The OCT- overlay correctly teaches SOLO while held. This remains the only confirmed discoverability gap from the hint passes so far.
+2. No additional incorrect action labels were confirmed in PATTERN, SONG, SAVE/LOAD, KEYS, PERF or the inspected CONFIG help pages.
+
+### Existing graphics to reuse
+
+The current firmware already has compact text/help rows, theme-coloured terms, rounded cards, dividers, page dots, group crumbs, value bars, track-colour markers, state indicators and mode-specific diagrams. The eventual proposal should use these existing pieces and preserve the renderer's region invalidation/partial redraw behavior.
+
+This pass is a source-and-handler audit only. No firmware source, mappings or runtime behavior changed.
