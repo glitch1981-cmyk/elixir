@@ -63,3 +63,13 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - Cosmetic candidate only: add a compact MUTE hint using existing text/help rendering. Preserve the modifier overlay's SOLO hint and all input behavior.
 - Corrected the audit's test distinction: `tests/ui_test.c` captures UI framebuffer screenshots; `tests/render_test.c` is an audio-render test.
 - Next: continue auditing the remaining mode-specific hints and labels before proposing a prioritized implementation plan.
+
+
+## 2026-12-12 — UI hint audit pass 5
+
+- Cross-checked visible action hints and labels against handlers for PATTERN, SONG, SAVE/LOAD, KEYS, PERF and inspected CONFIG pages.
+- Confirmed those inspected hints are context-sensitive and consistent with the active input paths; no additional confirmed mismatch was found.
+- The normal MIXER/CONFIG MUTE discoverability gap remains the only confirmed issue so far. OCT- + VOICE correctly indicates SOLO in the modifier overlay.
+- Confirmed the existing renderer already provides the visual components needed for later cosmetic work; no new graphics framework is needed.
+- Source files and runtime behavior remain unchanged.
+- Next: finish remaining mode/page families and review navigation naming/crumb consistency before preparing the prioritized cosmetic-only change plan.
