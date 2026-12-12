@@ -209,3 +209,28 @@ The user confirmed the intended direction:
 - After approval, implement in small Git steps and validate with the existing UI and render tests plus focused regression assertions.
 
 This is a scope constraint for the entire UI effort, not permission to start changing source immediately.
+
+
+## Hint audit re-check — pass 4
+
+### Re-evaluation of the MIXER / CONFIG VOICE legend
+
+The earlier pass-3 note classified `VOICE / solo` as an incomplete hint because the ordinary, unmodified track-key action is MUTE. A deeper check of the rendering condition changes that conclusion:
+
+- `draw_shift_legend()` is not the normal idle legend. `draw_body()` selects it only through `shift_menu()`.
+- `shift_menu()` is true while OCT-/SHIFT is held (except PERF, PATTERN and live-key contexts).
+- In MIXER/CONFIG, `black_down()` explicitly maps an ordinary track-key press to MUTE and a SHIFT-held track-key press to SOLO.
+- Therefore, while the shift legend is on screen, `VOICE / solo` describes the action currently available and is not itself a confirmed incorrect hint.
+- The earlier suggestion to replace it with `VOICE / mute` plus another SOLO line is withdrawn. It would risk making the modifier overlay less accurate.
+
+**Revised classification:** not a confirmed defect. The normal, non-shift MIXER/CONFIG screen should still be checked for a visible MUTE hint, but no evidence has yet been collected that it displays a contradictory label. Keep this item open only for that separate normal-state check.
+
+### Test-suite clarification
+
+The inspected `tests/render_test.c` includes `engine_host.h` and exercises audio rendering, levels, voices, effects and USB stems; it is not the UI framebuffer/render regression test. `tests/ui_test.c` drives the UI through the web emulator, captures 240x240 framebuffer screenshots as PPM files, and contains behavioral assertions. UI visual changes must therefore be checked through the UI test's screenshot output and focused assertions; do not describe `render_test.c` as a bit-exact UI render test.
+
+### Existing presentation assets confirmed
+
+The current renderer already provides reusable UI building blocks: region-based redraw signatures, text fitting/wrapping, rounded rectangles, chips, dividers, compact parameter cards with value gauges, track-colour coding, page-group crumbs with dots, contextual help rows, list rows, and mode-specific diagrams/visualizations. Cosmetic improvements should compose and clarify these existing elements rather than introduce a parallel graphics system.
+
+No source files changed during this pass.
