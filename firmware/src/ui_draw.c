@@ -337,13 +337,13 @@ static void draw_title(void)
         put_str(d + str_len(d), "/", sizeof d - str_len(d));
         put_int(d + str_len(d), (int32_t)np);
         if (ui.mode == M_PERF)
-            cv_text(178, CAP_IN(S, 20), &AF_S, "SEL", T_MID);
+            cv_text(178, CAP_IN(S, 20), &AF_S, "PG", T_MID);
         cv_text_r(236, CAP_IN(S, 20), &AF_S, d, T_MID, T_BG);
     } else if (np > 1u && !mo && !ovl) {             /* .. or dots */
         uint32_t i;
         int32_t x = 236 - (int32_t)np * 7;
         if (ui.mode == M_PERF)
-            cv_text(178, CAP_IN(S, 20), &AF_S, "SEL", T_MID);
+            cv_text(178, CAP_IN(S, 20), &AF_S, "PG", T_MID);
         for (i = 0; i < np; i++)
             cv_rrect(x + (int32_t)i * 7, 8, 5, 5, 2, i == pg ? T_THEME : T_DIM, T_BG);
     }
