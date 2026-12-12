@@ -162,3 +162,27 @@ The physical controls already have a clear division of responsibility:
 - four right-side encoders = current page's four parameter cards.
 
 The main complexity is not the number of controls but the number of contextual exceptions and overlapping modifier meanings. The next useful step is to compare the on-screen hints and labels against these actual behaviors, then identify only concrete mismatches or unnecessarily hidden transitions. No source changes are justified by this pass alone.
+
+## Visible-control hint audit — pass 3
+
+### Confirmed mismatch: MIXER / CONFIG track-key hint
+
+Evidence in the clean main source:
+
+- firmware/src/ui_draw.c, draw_shift_legend(): the legend's default first pair is VOICE / mute. When the current mode is MIXER or CONFIG, the code changes the description to solo, producing VOICE / solo.
+- firmware/src/ui.c, black_down(): in MIXER or CONFIG, an ordinary track-key press toggles that track's mute bit (sq.muted). Only while SHIFT/OCT- is held does the same track key call solo_key().
+- firmware/src/ui.c, button_down(): SHIFT/OCT- is the modifier state used by that path.
+
+Therefore the displayed MIXER/CONFIG hint VOICE — solo is incomplete and misleading: it describes only the modified action while omitting the default MUTE action and the OCT- modifier required for SOLO.
+
+Classification: **display/help-text defect; no evidence of a control-handler defect**.
+
+Safe correction candidate for a later approved UI change: retain VOICE — mute and add an explicit OCT- + VOICE — solo hint, subject to available screen space and consistency with the existing legend layout. Do not alter black_down(), mute state, solo state or modifier handling to fix this mismatch.
+
+### Test coverage observation
+
+The host UI test exercises track-key behavior and modifier/button paths, and captures screenshots. However, the inspected test helpers and assertions do not establish a direct semantic assertion that the visible help text matches the handler behavior. A focused regression test should verify the MIXER/CONFIG hint content (or a stable rendered-region signature/pixel expectation) alongside the existing behavioral checks if this correction is approved.
+
+### Pass-3 conclusion
+
+At least one concrete hint mismatch is confirmed. This is sufficient to justify a narrowly scoped documentation/UI-label fix in a future change, but not a broader navigation rewrite. Continue checking other mode-specific hints before proposing implementation. No firmware source or runtime behavior has been changed.
