@@ -193,3 +193,19 @@ At least one concrete hint mismatch is confirmed. This is sufficient to justify 
 Audit is complete through pass 3. The next task is the remaining mode-by-mode comparison of visible hints, labels and encoder legends in `ui_draw.c` against actual input handling in `ui.c` and existing assertions in `tests/ui_test.c` / `tests/render_test.c`.
 
 The MIXER/CONFIG VOICE hint mismatch above is the first confirmed issue. Do not implement its proposed correction yet; continue the audit first. No source files have been modified. Resume from this point on `main` when the user says “Гит”.
+
+
+## User-confirmed design boundary — cosmetic UI improvement only
+
+The user confirmed the intended direction:
+
+- Make the interface easier to understand and navigate without removing or changing any existing capability.
+- Reuse the graphics system already present in the firmware: existing drawing primitives, rendering routines, display geometry, parameter cards, visual components and partial-redraw approach.
+- Improve only presentation and usability: naming, hints, menu/page organization, visual hierarchy and consistency.
+- Preserve all modes, functions, parameter meanings, control mappings, button/encoder actions and their behavior.
+- Do not modify DSP, sequencer, MIDI, storage or project formats, USB, OTA, bootloader, BSP, physical input/display mapping, timing or scheduling.
+- Do not introduce a new graphics framework, expand the framebuffer, or replace the current renderer.
+- Complete the audit and present a prioritized, evidence-backed cosmetic-change plan before editing firmware source.
+- After approval, implement in small Git steps and validate with the existing UI and render tests plus focused regression assertions.
+
+This is a scope constraint for the entire UI effort, not permission to start changing source immediately.
