@@ -205,3 +205,12 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - No navigation logic defect was proven. The issue is discoverability: several panel controls are context-sensitive or dual-purpose and are learned rather than explained on-screen.
 - No firmware source, button assignment, mode transition, page-memory behavior, SHIFT shortcut, DSP, or sequencer behavior changed. Documentation-only milestone; no new CI/build/device verification is claimed.
 - Next: evaluate a compact contextual navigation hint using existing title/breadcrumb/help regions, one mode at a time. Preserve the 240 × 240 layout, encoder cards, and all existing controls.
+
+
+## Contextual navigation hint design audit — 2026-12-12
+
+- Reviewed HOME, PATTERNS, SEQ, and PERF rendering before adding any new hint UI.
+- HOME has no spare help region without covering the sequencer grid or encoder cards; PATTERNS already explains its copy/paste/delete gestures. SEQ has multiple body types, so hints must be page-aware. PERF already carries ARP-set/page indicators and several operation-specific body hints.
+- Decision: do not add a generic persistent hint strip. Identify a specific undiscoverable action and reuse existing title/body space only when it can be explained without hiding content. No source or behavior changed.
+- Details: [UI_CROSS_SCREEN_REVIEW.md](UI_CROSS_SCREEN_REVIEW.md).
+- Source/design audit only; no new CI, firmware build, or physical-device verification is claimed.
