@@ -2039,6 +2039,12 @@ static uint32_t sound_sig(void)
             if (p)
                 s = sig_add(s, vp_get(p));
         }
+    if (ui.sect == S_OSC) {                       /* (30: the model's picture when OSC is unheard) */
+        s = sig_add(s, morph_amt);                /* the picture switches back when the morph wakes the LXR */
+        if (sv(S_MODEL, 0, 0))
+            for (k = 1; k < 4u; k++)              /* viz_pitch draws the model's three shape / pitch knobs */
+                s = sig_add(s, sv(S_MODEL, 0, k));
+    }
     if (ui.sect == S_LFO || ui.sect == S_LFO2) {     /* (30: the LFO's other page, its hits) */
         const pattern_t *pt = shown_pat();
         for (k = 0; k < NTRACK; k++)
