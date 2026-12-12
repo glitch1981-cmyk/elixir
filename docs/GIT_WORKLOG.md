@@ -34,3 +34,15 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - No firmware source or runtime behavior has been changed.
 - Next action: continue the mode-by-mode hint audit in `ui_draw.c`, cross-check each displayed control hint against `ui.c` handlers and tests, and record only evidence-backed findings in the audit document.
 - Resume rule: when the user says **“Гит”**, continue from this exact checkpoint on `main`; do not restart the audit, switch branches, or revive the deprecated `ui-cleanup` work.
+
+
+## 2026-12-12 — UI improvement boundary confirmed
+
+- Product direction confirmed by the user: improve clarity, navigation and visual organization as a cosmetic UI pass; do not redesign or replace the firmware's graphics system.
+- Reuse the graphics primitives, drawing routines, layout capabilities, display dimensions and partial-redraw mechanisms already present in Elixir.
+- Preserve every existing mode, function, parameter, control action, button/encoder mapping and interaction behavior.
+- Do not change DSP, sequencer, MIDI, storage/formats, USB, OTA, bootloader, BSP, hardware mappings, timing or scheduling.
+- No new heavyweight graphics framework, framebuffer expansion or unnecessary rendering architecture.
+- Audit first; prepare a concrete, prioritized UI-only plan; obtain user approval before source changes.
+- Validate visible changes with existing UI/render tests and add focused regression coverage where appropriate.
+- This checkpoint is documentation-only; firmware source remains unchanged.
