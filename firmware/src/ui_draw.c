@@ -464,7 +464,7 @@ static void draw_col(uint32_t c)
             uint32_t vel = x->volume & STEP_VOLUME_MASK, h = 4u + vel * 8u / 127u;
             uint16_t fill = ux_mix(play ? T_SEL : bg, col, 45 + (int32_t)vel * 55 / 127);
             int32_t top = y + (int32_t)(ROW_H - h) / 2;
-            if (step_prob(x) < 100u && step_prob(x)) {   /* a chance: an outline */
+            if (step_prob(x) < 100u) {                    /* below 100%, including 0: an outline */
                 cv_rrect(1, top, CELL_W - 2, (int32_t)h, 2, fill, play ? T_SEL : bg);
                 cv_rect(3, top + 2, CELL_W - 6, (int32_t)h - 4, play ? T_SEL : bg);
             } else {
