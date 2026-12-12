@@ -131,3 +131,13 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Source correction commit: `c462647d2007b58c2965cb05574339e0e3d011e9`.
 - The correction's UI/render CI and updated PERF screenshots are pending. Do not call the correction verified until its run and artifact are inspected.
 - JieLi firmware build, installation, and physical FM-1 verification remain unperformed.
+
+
+## PERF indicator correction verified — 2026-12-12
+
+- Source commit `c462647d2007b58c2965cb05574339e0e3d011e9` passed GitHub Actions run #8: [run 48985717156](https://github.com/glitch1981-cmyk/elixir/actions/runs/48985717156).
+- Resource generation, UI test, render test, and artifact upload all completed successfully.
+- Artifact `elixir-ui-test-results` (`16621402602`) contains exactly 357 PPM screenshots plus `ui_test.log` and `render_test.log`; both logs end with `ui_test: ok (357 shots)` and `render_test: ok`.
+- Inspected all 13 PERF/PERFORM captures. The set chip now consistently displays the complete `ARP 1/4` label without truncation; the page title and `SEL` indicator remain separated and readable across the captured PERF pages.
+- The earlier docs-only push also completed run #9 successfully; source validation is run #8 on the exact UI-fix commit.
+- Host-side UI/render verification is complete for this correction. JieLi firmware build, installation, and physical FM-1 verification remain outstanding.
