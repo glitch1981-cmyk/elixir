@@ -175,7 +175,15 @@ static void title_text(char *b, uint32_t n, uint32_t *pg, uint32_t *np)
         *np = perf_count();
         break;
     case M_EUCLID:
-        if (ui.page % NEUCLID == PG_ACTION && ui.action) {   /* 0.10: what OCT+ does, in place of the title */
+        if (ui.page % NEUCLID == PG_GEN) {          /* the active generator is part of the page context */
+            uint32_t g = shown_pat()->gen[ui.track][0];
+            if (g == GEN_OFF)
+                put_str(b, "GEN OFF: NUDGE", n);
+            else {
+                put_str(b, "GEN: ", n);
+                put_str(b + str_len(b), GEN_NAME[g < NGEN ? g : 0], n - str_len(b));
+            }
+        } else if (ui.page % NEUCLID == PG_ACTION && ui.action) {   /* 0.10: what OCT+ does, in place of the title */
             static const char *const A[NACT] = {"", "DICE", "COMMIT", "UNDO", "RESET"};
             put_str(b, "PRESS OCT+ TO ", n);
             put_str(b + str_len(b), A[ui.action < NACT ? ui.action : 0], n - str_len(b));
