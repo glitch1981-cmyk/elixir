@@ -85,3 +85,12 @@ Project autosave is separate: `autosave_on` controls session/project autosave, w
 - Source inspection completed on branch `ui-cleanup`.
 - DEVICE contextual help was updated in `firmware/src/ui_draw.c`.
 - No firmware compilation, automated test run, or physical-device verification was performed as part of this audit.
+
+
+## GLOBAL navigation discoverability audit — 2026-12-12
+
+- Rechecked the CONFIG page map against `mode_pages()`, `P_CONFIG`, breadcrumb rendering, and the SELECT input path in `firmware/src/ui.c` / `firmware/src/ui_draw.c`.
+- Confirmed the 17 pages are traversed linearly by SELECT. The six breadcrumb labels (SEQ, MIDI, OUT, USB, DEV, SYS) indicate the current page's group and local page position, but they are not selectable category shortcuts.
+- This creates a concrete discoverability/navigation cost when returning to a setting in a different category. It is not a navigation defect: the current order, page memory, and GLO entry/peek behavior are internally consistent.
+- Design direction for a later prototype: a compact GLOBAL category index or category jump that reuses existing controls without changing CONFIG parameter pages, mappings, settings persistence, or GLO tap/hold semantics. Do not implement until the complete button contract and an unobstructed 240 × 240 layout are demonstrated.
+- No firmware source or behavior changed. Source audit/documentation only; no new CI, build, screenshot, or device verification is claimed.
