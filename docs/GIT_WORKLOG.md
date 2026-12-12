@@ -54,3 +54,12 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - The label appears in the OCT-/SHIFT-held overlay, where SOLO is the correct action. The previous pass-3 claim that this was a confirmed defect is withdrawn pending a separate check of the normal, non-shift screen.
 - Clarified that `tests/render_test.c` validates audio rendering, while `tests/ui_test.c` drives the UI and captures framebuffer screenshots.
 - No firmware source changes.
+
+
+## 2026-12-12 — UI hint audit pass 4
+
+- Rechecked the shift overlay in its actual context; MIXER/CONFIG `VOICE / solo` is correct while OCT- is held, so the earlier claim of a confirmed incorrect hint was withdrawn.
+- Identified a separate confirmed discoverability gap: the normal MIXER/CONFIG view does not explain that track keys toggle MUTE. The handler is correct and existing UI tests verify it; the normal-state instruction is missing.
+- Cosmetic candidate only: add a compact MUTE hint using existing text/help rendering. Preserve the modifier overlay's SOLO hint and all input behavior.
+- Corrected the audit's test distinction: `tests/ui_test.c` captures UI framebuffer screenshots; `tests/render_test.c` is an audio-render test.
+- Next: continue auditing the remaining mode-specific hints and labels before proposing a prioritized implementation plan.
