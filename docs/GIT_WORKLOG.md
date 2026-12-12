@@ -196,3 +196,12 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Confirmed `VP_MASTER` (internal master level) and `VP_MVOL` (output volume) are distinct source parameters and must not be merged.
 - No evidence-backed UI or input defect was found; no firmware source or behavior changed. Details are in [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md).
 - This milestone is source/documentation audit only. It does not claim a new build, test run, artifact inspection, or physical-device verification.
+
+
+## Cross-mode navigation audit — 2026-12-12
+
+- Audited HOME, SEQ, ARP, FX, EDIT, ENV, SCL, LFO, GLO and SAVE key paths in `firmware/src/ui.c`, including SHIFT variants, mode entry, page-memory restoration, GLO release handling, and the 400 ms peek threshold.
+- Recorded the source-verified navigation matrix and five discoverability observations in [UI_CROSS_SCREEN_REVIEW.md](UI_CROSS_SCREEN_REVIEW.md).
+- No navigation logic defect was proven. The issue is discoverability: several panel controls are context-sensitive or dual-purpose and are learned rather than explained on-screen.
+- No firmware source, button assignment, mode transition, page-memory behavior, SHIFT shortcut, DSP, or sequencer behavior changed. Documentation-only milestone; no new CI/build/device verification is claimed.
+- Next: evaluate a compact contextual navigation hint using existing title/breadcrumb/help regions, one mode at a time. Preserve the 240 × 240 layout, encoder cards, and all existing controls.
