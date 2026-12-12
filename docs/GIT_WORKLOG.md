@@ -120,3 +120,14 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - The change uses the existing title region and redraw path only; the four encoder cards and body layout are untouched.
 - Source commit: `8d21c366de75fef53a283b9cfd63e974ab294a5c`; PERF specification commit: `784f95161b2bc702a9725ae8d3e684fe770687bb`.
 - Verification is pending: GitHub Actions should run on the source update. Review the new PERF screenshots and both test logs before calling this milestone passed. The JieLi firmware build and physical FM-1 verification remain separate and unperformed.
+
+
+## PERF indicator visual correction — 2026-12-12
+
+- Run #7 on commit `e7298a2e6614de4de7f1f89b21c3c8be1251c681` completed successfully: resource generation, `ui_test: ok (357 shots)`, and `render_test: ok`.
+- Downloaded and inspected artifact `elixir-ui-test-results` (artifact ID `16613855762`). All 357 PPM captures are 240 × 240.
+- Screenshot review found that the new PERF set chip displayed `ARP...`: the fixed 33-pixel text-fit width truncated the intended set number. Automated tests did not catch this visual defect.
+- Corrected `draw_title()` to size the chip from the actual `AF_S` text width, draw the complete set label, and position the page title after the chip. Navigation behavior and all parameter/DSP paths remain unchanged.
+- Source correction commit: `c462647d2007b58c2965cb05574339e0e3d011e9`.
+- The correction's UI/render CI and updated PERF screenshots are pending. Do not call the correction verified until its run and artifact are inspected.
+- JieLi firmware build, installation, and physical FM-1 verification remain unperformed.
