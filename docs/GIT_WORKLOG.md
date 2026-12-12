@@ -97,3 +97,13 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - The previously recorded normal MIXER/CONFIG MUTE discoverability gap remains the only confirmed actionable hint issue.
 - Updated `docs/UI_ARCHITECTURE_AUDIT.md`; no firmware source or runtime behavior changed.
 - Next: consolidate the audit findings into a prioritized, cosmetic-only proposal for review before any source edits.
+
+
+
+## 2026-12-12 — MUTE hint layout constraint review
+
+- Inspected the actual MIXER and CONFIG body layouts before proposing a location for the missing normal-state MUTE hint.
+- MIXER's body is largely occupied by four vertical parameter cards; CONFIG uses its compact body for page-specific help, while LOAD/ABOUT use a full-height layout.
+- Left the hint placement undecided. The proposal must compare restrained existing-renderer options and verify screenshots rather than forcing a new permanent help row.
+- MUTE/SOLO input behavior remains out of scope and unchanged.
+- No firmware source changes.
