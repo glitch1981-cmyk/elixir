@@ -310,3 +310,27 @@ This pass is a source-and-handler audit only. No firmware source, mappings or ru
 1. HOME, STEP and EUCLID use the same general grid-first approach but have distinct contextual exceptions; the UI should explain those differences without flattening them into one navigation rule.
 2. SOUND and FX are intentionally dynamic page families. Their navigation should be made easier to understand through existing crumbs, titles and compact help—not by changing page availability or the underlying traversal.
 3. No firmware source, mappings, graphics primitives, DSP, sequencer behavior or runtime behavior changed in this pass.
+
+
+
+## Cross-mode navigation consistency — pass 7
+
+### Navigation indicators by mode family
+- SOUND, FX and CONFIG use the dedicated 24 px crumb region. The active group is highlighted; dots below it indicate the current page within that group.
+- Other modes use the title line and page dots, or a numeric page counter when the page family is larger than eight pages. The active mode title and selected track remain visible.
+- This is a structural difference, not a confirmed defect: SOUND/FX/CONFIG contain meaningful page groups, while STEP/EUCLID/PERF and the grid-first modes expose page sequences or contextual submodes.
+- SOUND crumb groups correspond to the existing physical sound-button families (EDIT, SEL, ENV, LFO). FX crumbs group reverb, bus, delay, dirt, master processing and sends/routing. CONFIG crumbs group sequencer, MIDI, output, USB, device and system settings.
+- The crumb page counts are calculated from the pages actually shown. This correctly accommodates dynamic SOUND pages and FX pages whose availability depends on the selected voice/model or active effect configuration.
+- CONFIG's final group is intentionally broad ("SYS") and includes device, remote, morph, buttons/kits, load and about pages. The individual page title remains the detailed locator.
+
+### Consistency findings
+1. No confirmed mismatch was found between crumb grouping and the corresponding page-family order in the inspected code.
+2. The active group and page position are represented consistently within each crumb-enabled family.
+3. The non-crumb modes still expose their page identity through the title and page indicators; no evidence supports replacing their existing presentation with a new navigation framework.
+4. The normal MIXER/CONFIG MUTE discoverability gap recorded in earlier passes remains the only confirmed actionable hint issue.
+5. The main usability opportunity is cross-mode orientation: preserve each mode's existing navigation model, but make the meaning and hierarchy of title, group and page indicators more immediately understandable using current text and drawing primitives.
+
+### Pass 7 conclusion
+- Treat the current differences as mode-specific navigation models, not as a requirement to force every mode into identical breadcrumbs.
+- Any later cosmetic work should establish a shared visual grammar (location, group, page, available action) while retaining the current per-mode layout and input behavior.
+- No firmware source, graphics primitive, input mapping, renderer, DSP or runtime behavior changed in this pass.
