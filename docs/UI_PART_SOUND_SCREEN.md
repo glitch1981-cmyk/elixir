@@ -62,40 +62,18 @@ The main 128 px region is contextual to the selected sound page and voice. It ma
 
 The current EDIT, ENV, SEL, and LFO groups and the existing SOUND page navigation remain intact in the first pass.
 
-## Focused parameter presentation
+## Live visual feedback while editing
 
-A focused view is an alternate presentation of the currently selected parameter, not a new parameter mapping.
+The central SOUND visualizer must remain visible while any of the four encoders is being turned.
 
-```text
-┌────────────────────────────────────────┐
-│ P01  KIT / PATTERN       124 BPM  ▶ REC│
-├────────────────────────────────────────┤
-│ TRACK 1          OSCILLATOR / DETUNE    │
-├────────────────────────────────────────┤
-│                                        │
-│                 DETUNE                 │
-│                                        │
-│                  32                    │
-│                                        │
-│              RANGE 0–127               │
-│          ━━━━━━━━━━━                   │
-│                                        │
-│       ROTATE ENCODER 2 TO CHANGE       │
-│                                        │
-├──────────┬──────────┬──────────┬────────┤
-│ WAVE     │ DETUNE   │ MIX      │ SUB    │
-│ SAW      │ 32       │ 84       │ 56     │
-│ ━━━━━    │ ━━━      │ ━━━━━━   │ ━━━━   │
-└──────────┴──────────┴──────────┴────────┘
-```
+- Keep the selected section's native Elixir visualization in the main body; do not replace it with a full-screen or full-body parameter detail panel.
+- The corresponding bottom parameter card remains the edit indicator: it highlights the active encoder and displays that parameter's current value.
+- The visualizer must respond to the same underlying parameter changes already represented by the SOUND page. Examples include oscillator shape/pitch, envelope timing/shape, filter response, and LFO waveform/depth.
+- Preserve the original voice/model-specific visualizer logic in `ui_viz.c`; do not substitute decorative or fabricated graphics.
+- Keep the existing crumbs, step strip, and four cards in their current regions. Preserve independent redraw and avoid forcing a full-screen redraw for ordinary encoder movement.
+- No new button gesture or encoder-press behavior is introduced.
 
-- Show the full parameter name, current value, actual range, and units where applicable.
-- Keep track/voice and sound-page context visible.
-- Keep the four encoder cards visible and in the same order, so the user never loses the mapping.
-- Rotating the corresponding encoder changes the same underlying parameter exactly as on the ordinary page.
-- Returning from focus restores the exact previous sound page and selection.
-- Focus entry/exit must use a collision-free existing button action or a clear on-screen navigation path. Do not repurpose a shortcut until the complete press/release and modifier map proves it safe.
-- Do not depend on encoder press.
+This supersedes the temporary Focus View implementation described in the implementation log below. The active card plus live contextual visualizer is the approved editing feedback.
 
 ## Source-grounded constraints
 
@@ -162,3 +140,12 @@ The current branch source confirms:
 - No button gestures, encoder press behavior, parameter mapping, sound engine, or persistence format were changed.
 - Source changes: `firmware/src/ui.c` and `firmware/src/ui_draw.c`.
 - Verification: source edits and branch diff were checked on `ui-cleanup`. No GitHub Actions run was available for the pushed commits (the repository workflow is tag-triggered), and no local firmware build or hardware test has been performed. Treat this as source implementation pending compilation and device verification.
+
+
+### Visualizer-preserving SOUND edit feedback — 2026-12-12
+
+- Replaced the temporary parameter-detail body with the native `draw_sound_viz()` path at all times. Turning an encoder no longer covers the oscillator, envelope, filter, LFO, or other contextual graphic.
+- The existing hot-card highlight and value display identify the active encoder/parameter while the visualizer redraws from its existing parameter-dependent signature.
+- Removed the now-obsolete `hot_sound` state and the full-body `draw_focus_parameter()` renderer. No encoder mapping, button action, DSP, sound parameters, or persistence format changed.
+- Source changes: `firmware/src/ui.c` and `firmware/src/ui_draw.c`.
+- Verification still required: compile the firmware and inspect the visualizer refresh/partial-redraw behavior on device. No build or hardware test is claimed by this source change.
