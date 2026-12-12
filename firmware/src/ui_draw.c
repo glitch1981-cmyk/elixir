@@ -1869,7 +1869,7 @@ static void draw_config_help(int32_t y0)
 enum { CG_SRC, CG_FLT, CG_SHP, CG_ENV, CG_MOD, CG_FX, NCG_SND };
 static const char *const CR_SND[NCG_SND] = {"SRC", "FLT", "SHP", "ENV", "MOD", "FX"};
 enum { CG_REV, CG_BUS, CG_DLY, CG_DRT, CG_MST, CG_SND, NCG_FX };
-static const char *const CR_FX[NCG_FX] = {"REV", "BUS", "DLY", "DRT", "MST", "SND"};   /* (SND: ROUTING, the sends) */
+static const char *const CR_FX[NCG_FX] = {"REV", "BUS", "DLY", "DRT", "MST", "MIX"};   /* (SND: ROUTING, the sends) */
 /* 1.5: CONFIG's 17 pages: SEQUENCER; MIDI, its channels and notes; MIDI OUT and PROGRAM CHANGE OUT; USB MIX; DEVICE,
  * REMOTE, MORPH, BUTTONS & KITS; LOAD and ELIXIR */
 enum { CG_SEQ, CG_MIDI, CG_OUT, CG_USB, CG_DEV, CG_SYS, NCG_CFG };
