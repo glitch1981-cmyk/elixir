@@ -1880,8 +1880,10 @@ static void draw_config_help(int32_t y0)
         help_item(y, "SELECT", "BUTTON: within ENV, SEL, LFO");
         break;
     default:
-        y = help_item(y, "AUTOSAVE", "saves when stopped");
-        help_item(y, "ACCEL", "fast turns move further");
+        y = help_item(y, "LEDS", "OFF, LOW or HIGH brightness");
+        y = help_item(y, "AUTOSAVE", "saves the session when stopped");
+        y = help_item(y, "ACCEL", "fast turns move further");
+        help_item(y, "COLORS", "the screen palette");
         break;
     }
 }
