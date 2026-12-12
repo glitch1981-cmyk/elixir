@@ -121,3 +121,14 @@ The shared redraw audit found and corrected contextual encoder-card invalidation
 No navigation logic defect was proven in this pass. The observed issue is discoverability: the panel's multi-purpose buttons and context-sensitive routes are learned rather than explained at the point of use. Do not change button assignments, mode transitions, the 400 ms GLO hold, page memory, or SHIFT shortcuts based on this audit alone.
 
 Next design pass: inspect the existing title/breadcrumb/help regions and determine whether a compact, context-sensitive navigation hint can explain only the active mode's relevant controls without obscuring the 240 × 240 content or replacing the existing parameter cards. Prototype one mode at a time and validate with UI tests and screenshot review before extending it.
+
+
+## Contextual navigation hints — first design audit — 2026-12-12
+
+- Inspected the shared title renderer, breadcrumb region, body dispatch, and existing screen-specific help before proposing a new hint layer.
+- HOME uses the normal sequencer grid as its body; it has no spare dedicated help panel. A persistent instruction block there would obscure the grid or compete with the four encoder cards. Do not add a generic overlay to HOME.
+- PATTERNS already contains a compact legend for PLAYING / QUEUED / USED and the existing OCT+ / OCT- copy, paste, and delete gestures. Avoid duplicating those instructions.
+- SEQ is split between the EUCLID track pages and the STEP pages; its body can be a grid, a native track visualizer, or the LOCKS list. Any hint must therefore be page/context-specific and must not cover the 16-step grid, visualizer, or lock rows.
+- PERF already identifies its remembered ARP set and within-set page position in the title, while its body has page-specific operation text (including conditional OCT+ actions and SHIFT latch guidance). The first candidate is to verify whether any common navigation action remains unexplained, not to add another permanent label.
+- Design decision: no shared hint strip and no source change in this pass. Prefer reusing existing title/body help only where a concrete, source-verified action is currently undiscoverable. Prototype one narrow case after reviewing the exact rendered captures and page-specific controls.
+- No firmware source, button assignments, navigation, parameter mappings, DSP, or sequencer behavior changed. This is a source/design audit only; no new CI, build, or device verification is claimed.
