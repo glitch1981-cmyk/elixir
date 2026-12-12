@@ -334,3 +334,11 @@ This pass is a source-and-handler audit only. No firmware source, mappings or ru
 - Treat the current differences as mode-specific navigation models, not as a requirement to force every mode into identical breadcrumbs.
 - Any later cosmetic work should establish a shared visual grammar (location, group, page, available action) while retaining the current per-mode layout and input behavior.
 - No firmware source, graphics primitive, input mapping, renderer, DSP or runtime behavior changed in this pass.
+
+
+
+### MUTE hint placement constraint
+- The normal MIXER page uses most of the 128 px body for four vertical parameter cards and their labels. There is no obvious dedicated help row that can be added without competing with the existing mixer visualization.
+- CONFIG pages use the same compact body region for their explanatory help items; LOAD and ABOUT use a full-height diagnostic layout.
+- Therefore the MUTE hint's exact placement is not yet approved or assumed. The later proposal must compare a compact title-area hint, a restrained body-edge label, or a context-specific help treatment and verify it with 240x240 UI screenshots.
+- Keep the existing track-key MUTE and SHIFT+track-key SOLO handlers unchanged.
