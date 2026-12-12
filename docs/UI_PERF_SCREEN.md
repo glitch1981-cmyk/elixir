@@ -22,6 +22,17 @@ PERF is one mode (`M_PERF`) containing 30 pages, divided into four remembered se
 - The title renderer shows the page title and a page counter relative to the current set, not the global 0–29 index.
 - The four sets are therefore intentional navigation groups, not four separate modes.
 
+## Navigation clarity update
+
+The PERF title strip now makes the two navigation levels explicit without changing their behavior:
+
+- The left chip reads `ARP 1/4` through `ARP 4/4`, identifying which remembered set the ARP button selects.
+- The right-side `SEL` label sits beside the existing within-set page count or dots, identifying SELECT as the page control.
+- The existing page title remains between those indicators. The four-set page memory, page bounds, key meanings, parameter cards, and all button assignments remain unchanged.
+- The change is confined to the existing 20-pixel title region and its existing partial-redraw signature; no body layout or DSP code is changed.
+
+This is a source change awaiting the workflow's UI/render tests and screenshot inspection. It is not yet a firmware build or physical-device verification.
+
 ## Page and encoder map
 
 The four bottom cards are populated by `P_PERF[page][4]` through the shared `page_params()` path. Card order is physical encoder order, left to right. Unused slots are `VP_NONE`; no encoder press is required.
