@@ -199,8 +199,8 @@ static void title_text(char *b, uint32_t n, uint32_t *pg, uint32_t *np)
     case M_FX: {
         static const char *const T[NFXPG] = {"REVERB", "FX BUS", "", "DELAY (1/2)", "DELAY (2/2)", "DELAY: TAPE",
                                              "ROUTING", "DIRT", "MASTER FILTER", "RING (2/2)", "MASTER COMP", "COMP: SIDECHAIN",
-                                             "FX SEND (1/2)", "FX SEND (2/2)", "DELAY SEND (1/2)", "DELAY SEND (2/2)",
-                                             "REVERB SEND (1/2)", "REVERB SEND (2/2)"};
+                                             "MIX: FX SEND (1/2)", "MIX: FX SEND (2/2)", "MIX: DELAY SEND (1/2)", "MIX: DELAY SEND (2/2)",
+                                             "MIX: REVERB SEND (1/2)", "MIX: REVERB SEND (2/2)"};
         uint32_t g = fx_page();
         if (g == FXPG_PARS) {                        /* (the type's knobs: named after it) */
             put_str(b, "FX BUS: ", n);
