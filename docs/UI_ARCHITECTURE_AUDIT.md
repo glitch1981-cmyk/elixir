@@ -99,3 +99,66 @@ This is a structural first pass, not a complete UX evaluation. It does not yet e
 3. Compare visible labels/hints in `ui_draw.c` with the actual handlers in `ui.c`.
 4. Inspect the relevant UI tests before identifying gaps.
 5. Produce a prioritized, evidence-backed navigation improvement plan. Do not change source until that plan is reviewed.
+
+
+## Navigation interaction audit — pass 2
+
+### SELECT encoder behavior
+
+SELECT is context-sensitive; it is not a universal page-only encoder.
+
+Priority in `ui_input()` is:
+1. CLEAR selector (bounded by the current mode's clear options; step-lock clearing is skipped outside STEP);
+2. kit browser selection;
+3. sound browser selection;
+4. SAVE/LOAD slot or name-position selection;
+5. SOUND page traversal (optionally restricted to the currently selected sound-button group when `kset.sbtn` is enabled);
+6. HOME/RECOPT bar selection;
+7. PATTERN bank selection;
+8. PERF page selection within the active PERF set;
+9. ordinary mode page traversal.
+
+This means any proposed “simpler SELECT navigation” must preserve the higher-priority modal contexts and the non-page roles above. A global rotary page shortcut would conflict with existing functions.
+
+### ALGORITHM encoder behavior
+
+ALGORITHM changes the selected track by one track per encoder detent, clamped to the valid track range. It is handled separately from SELECT and is ignored while a blocking dialog is active. It is therefore a track selector, not a mode/page selector.
+
+### PRESET encoder behavior
+
+PRESET has three major contexts:
+- SAVE/LOAD: changes the selected slot;
+- SOUND or KEYS, when the kit browser is not open: changes the selected sound in the sound browser;
+- other modes: opens the kit browser at its remembered/current starting entry, then moves through the browser list on subsequent turns.
+
+The kit browser list combines slots, library kits and factory kits. Its order can be configured; empty library entries are skipped. The browser also closes after an inactivity timeout without loading anything.
+
+### Button navigation and modifiers
+
+- FX opens FX.
+- EDIT opens the model/sound pages; ENV, filter (SCL) and LFO open their respective sound-section groups.
+- SEQ alternates between track/generator pages and step-edit pages, using remembered mode state when page memory is enabled. SHIFT+SEQ opens PERF's LINKS page.
+- ARP opens PERF and, while already in PERF, cycles its four sets (PERFORM, SPELLS, WANDER, GLOBAL MOD). SHIFT+ARP returns to the track/generator pages.
+- HOME cycles HOME → PATTERN → HOME, while PATTERN opens LOAD; LOAD can lead to SONG. SHIFT+HOME performs PERF RESET.
+- GLO opens MIXER/CONFIG with additional page-memory and hold-to-return behavior; SHIFT+GLO solos the selected track.
+- SAVE toggles SAVE/LOAD context or opens the default KIT/MORPH save path; SHIFT+SAVE opens LOAD.
+- PLAY/REC remain transport controls, with SHIFT variants for song-start playback and recording options.
+- OCT- is SHIFT; OCT+ is COPY, with SHIFT+OCT+ entering CLEAR or invoking page-specific actions. Their behavior is highly context-dependent.
+
+### Important interaction risk
+
+The button handlers contain many mode-specific actions, confirmation dialogs, and transport exceptions. The UI processes button press/release edges, then note-key edges, then encoder input. Any navigation change must be tested against both press and release behavior, including held modifiers and simultaneous transport input.
+
+### Test harness capabilities confirmed
+
+The UI host test simulates panel buttons, note keys, encoder turns and elapsed milliseconds; it can capture 240x240 PPM screenshots. It includes helpers for reaching modes, sound sections, PERF pages and sequencer pages. This is a useful foundation for adding focused navigation regression tests without changing firmware timing.
+
+### Pass-2 conclusion
+
+The physical controls already have a clear division of responsibility:
+- ALGORITHM = track selection;
+- SELECT = context-aware page/list/bank/bar/clear navigation;
+- PRESET = sound/kit browser or save/load slot selection;
+- four right-side encoders = current page's four parameter cards.
+
+The main complexity is not the number of controls but the number of contextual exceptions and overlapping modifier meanings. The next useful step is to compare the on-screen hints and labels against these actual behaviors, then identify only concrete mismatches or unnecessarily hidden transitions. No source changes are justified by this pass alone.
