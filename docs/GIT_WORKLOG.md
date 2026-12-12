@@ -8,8 +8,8 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Working branch: `ui-cleanup`
 - Protected branch: `main` — do not modify or merge into it without explicit approval.
 - Upstream reference: https://github.com/dmajka/elixir
-- Current focus: HOME/PATTERN/SONG is next after the completed SOUND, FX, MIX, PERF, GEN, and SEQ screen audits.
-- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md), and [UI_SEQ_SCREEN.md](UI_SEQ_SCREEN.md).
+- Current focus: GLOBAL is next after the completed SOUND, FX, MIX, PERF, GEN, SEQ, and HOME/PATTERN/SONG screen audits.
+- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md), [UI_SEQ_SCREEN.md](UI_SEQ_SCREEN.md), and [UI_HOME_PATTERN_SONG_SCREEN.md](UI_HOME_PATTERN_SONG_SCREEN.md).
 
 ## Approved interface rules
 
@@ -36,6 +36,7 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Audited all 30 PERF pages, their four remembered navigation sets, ARP/SELECT/SHIFT+SEQ/SHIFT+ARP behavior, four-encoder parameter mapping, dedicated SPELLS/WANDER/LINKS bodies, live performance grid, and partial-redraw dependencies. Added [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md). The audit found a discoverability issue in the four-set navigation, but no evidence justifying a change to parameter mappings or performance behavior.
 - Audited the nine-page track sequencer family, all six generator choices, stored enum order versus UI order, contextual generator cards, NUDGE keep/rollback, ACTION-page operations, and grid/visualizer redraw paths. Clarified the GENERATOR page title so it identifies the active type and explicitly calls out NUDGE when generation is OFF. Added [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md). The change is title-only; generator behavior and parameter mappings are unchanged.
 - Audited SEQ's four STEP pages, separate track-level sequencer pages, step tap/hold behavior, lock editing and capacity, probability/conditions, flam/shift, ratchets/bounce/fade, note lengths, track length, and grid/LOCKS partial-redraw signatures. Fixed a display-only issue: 0% probability steps now use the same conditional outline as all values below 100%, instead of appearing fully active. Added [UI_SEQ_SCREEN.md](UI_SEQ_SCREEN.md). No sequencer behavior, values, storage, or controls changed. Source commit: `5f64ade3bbc00cab15a69957b63a65ef77b4332a`; SEQ specification commit: `e3e91ca3ecf104517f563187720727bc8f4337f9`.
+- Audited HOME/PATTERN/SONG, the HOME-button navigation cycle, 32 pattern slots in two banks, copy/delete/save/load behavior, 64 songs with 64 rows, row repeat/insert/delete, and ROADS playback. Clarified HOME's title, added direct PLAYING/QUEUED/USED labels to the pattern browser, corrected its used-marker scan to cover all seven tracks and four bars, and added the corresponding 32-slot usage state to its partial-redraw signature. Added [UI_HOME_PATTERN_SONG_SCREEN.md](UI_HOME_PATTERN_SONG_SCREEN.md). No pattern/song engine, storage, button, or encoder semantics changed. UI commits: `fe16271d02be8e48aad37294732dad50c952b229` and `4195ea856d65ca05203af2cd23bf302103cf765a`; specification commit: `bf70638716a2c432fb4e9dbbd2b3e1e4bb474d55`.
 - Added [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md). MIX title commits: `4ebfff7f0411023b9be2bd756333bbf3092b5481` and `4f1fff0c1326cdb86618612db00a3dc82a7ebc42`; MIX specification commit: `2841602df2c6da6a3c0cefaa5d433d1d903660e4`.
 - SOUND signature fix commit: `3f6b21412a7b11dbd093a17d4df16253a0770301`; SOUND audit documentation commit: `131f2f17b5ac91c48bf162c06360f0c14166a92e`.
 
@@ -44,7 +45,7 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Source changes were committed to `ui-cleanup`.
 - Firmware compilation and physical-device testing have **not** been performed. GitHub Actions has no status checks for these commits; the repository release workflow runs only on `v*` tags, so do not create a tag merely to trigger a release build.
 - No local firmware build environment is available in this workflow. Do not claim compilation or tests passed.
-- Next step: audit HOME/PATTERN/SONG navigation, pattern banks and selection, song rows/loops, copy/delete/keep semantics, and redraw dependencies. Keep current control mappings intact. Arrange a real firmware build and device verification before treating the UI work as finished.
+- Next step: audit GLOBAL / CONFIG pages, persistent settings, shortcuts and contextual help, especially the interaction between UI clarity and existing control assignments. Keep current mappings intact. Arrange a real firmware build and device verification before treating the UI work as finished.
 
 ## Working rules
 
