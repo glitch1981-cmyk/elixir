@@ -186,3 +186,10 @@ The host UI test explicitly verifies the behavior at tests/ui_test.c:12852-12865
 ### Pass-3 conclusion
 
 At least one concrete hint mismatch is confirmed. This is sufficient to justify a narrowly scoped documentation/UI-label fix in a future change, but not a broader navigation rewrite. Continue checking other mode-specific hints before proposing implementation. No firmware source or runtime behavior has been changed.
+
+
+### Resume checkpoint — 2026-12-12
+
+Audit is complete through pass 3. The next task is the remaining mode-by-mode comparison of visible hints, labels and encoder legends in `ui_draw.c` against actual input handling in `ui.c` and existing assertions in `tests/ui_test.c` / `tests/render_test.c`.
+
+The MIXER/CONFIG VOICE hint mismatch above is the first confirmed issue. Do not implement its proposed correction yet; continue the audit first. No source files have been modified. Resume from this point on `main` when the user says “Гит”.
