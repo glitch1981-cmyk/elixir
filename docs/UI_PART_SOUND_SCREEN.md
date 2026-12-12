@@ -149,3 +149,14 @@ The current branch source confirms:
 - Removed the now-obsolete `hot_sound` state and the full-body `draw_focus_parameter()` renderer. No encoder mapping, button action, DSP, sound parameters, or persistence format changed.
 - Source changes: `firmware/src/ui.c` and `firmware/src/ui_draw.c`.
 - Verification still required: compile the firmware and inspect the visualizer refresh/partial-redraw behavior on device. No build or hardware test is claimed by this source change.
+
+### Native visualizer dependency audit — 2026-12-12
+
+- Compared every SOUND visualizer dispatch branch in `ui_viz.c` with the values included by `sound_sig()`.
+- Confirmed that the regular OSC, FM, TRANSIENT, FILTER, SHAPE, INSERT, AMP EG / GATE, MOD, LFO 1 / 2, RANDOM, CROSS MOD, and SENDS visualizers have their relevant page parameters represented in the signature; their cross-page dependencies (FM's oscillator values, envelope gate state, LFO retrigger hits/tempo, choke groups, and SENDS voice peak) are also accounted for.
+- Found one missing dependency in the special OSC fallback: when the selected model makes the normal oscillator page unheard, `viz_pitch()` draws from MODEL page parameters 2–4, while `sound_sig()` previously tracked only the first MODEL parameter.
+- Updated `sound_sig()` to include the three MODEL shape/pitch parameters while on OSC with a selected model, and to include `morph_amt` so the visualizer refreshes when the morph changes the OSC/model visualization path.
+- The fix changes only the SOUND body signature. It retains the existing `R_BODY` partial redraw and does not set a full-screen redraw flag or alter DSP, parameter mappings, or controls.
+- Source change: `firmware/src/ui_draw.c`.
+- Commit: `3f6b21412a7b11dbd093a17d4df16253a0770301`.
+- Verification: source-level dependency audit completed. Firmware compilation and physical-device testing remain outstanding.
