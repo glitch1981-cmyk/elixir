@@ -157,3 +157,14 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Source commit: `f93bb59dfb000b7878fc299b35b6399f8545a641`.
 - No input handling, encoder mapping, button mapping, navigation, parameter data, or DSP changed. CI and screenshots are pending.
 - Input hardware audit: the FM-1 HAL defines seven quadrature encoders and a separate debounced key/button matrix; encoder signals are decoded as rotation steps, with no encoder-press event exposed. Focus-view navigation must therefore use an existing panel button only if a collision-free gesture is proven; otherwise retain ordinary four-card editing and do not invent an encoder click.
+
+
+## PERF page marker verified — 2026-12-12
+
+- Source commit `f93bb59dfb000b7878fc299b35b6399f8545a641` passed GitHub Actions run #14: [run 48988047793](https://github.com/glitch1981-cmyk/elixir/actions/runs/48988047793).
+- The run's exact tested SHA matches the source commit. Resource generation, `ui_test`, `render_test`, and artifact upload all completed successfully.
+- Artifact `elixir-ui-test-results` (ID `16621978727`) was downloaded. It contains 357 PPM screenshots plus `ui_test.log` and `render_test.log`; both logs end with `ui_test: ok (357 shots)` and `render_test: ok`. All 357 captures are 240 × 240.
+- Reviewed all 13 PERF/PERFORM captures, including pages 1–10 and density/LFO3 variants. `PG` is readable beside the within-set page counter; no visible clipping or overlap was found. The page counter and set label remain intact.
+- Updated `docs/UI_PERF_SCREEN.md` to record the verified result. No further source change was needed.
+- This completes host-side UI/render verification for the `PG` wording change. The proprietary JieLi firmware build, installation, and physical FM-1 verification remain outstanding.
+- Next: continue the UI roadmap from the cross-screen review, choosing the next small source-grounded clarity issue. Do not invent encoder-press behavior or repurpose a panel button without a complete collision audit.
