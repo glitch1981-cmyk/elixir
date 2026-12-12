@@ -181,7 +181,7 @@ Safe correction candidate for a later approved UI change: retain VOICE — mute 
 
 ### Test coverage observation
 
-The host UI test exercises track-key behavior and modifier/button paths, and captures screenshots. However, the inspected test helpers and assertions do not establish a direct semantic assertion that the visible help text matches the handler behavior. A focused regression test should verify the MIXER/CONFIG hint content (or a stable rendered-region signature/pixel expectation) alongside the existing behavioral checks if this correction is approved.
+The host UI test explicitly verifies the behavior at tests/ui_test.c:12852-12865: track keys toggle mute in MIXER and CONFIG, and OCT- + track key toggles solo without changing mute state. It also captures the glo-mutes screenshot. However, these assertions verify handler behavior, not whether the visible help text accurately describes it; no direct semantic assertion for the VOICE / mute / solo legend was found in the inspected test path. A focused regression test should verify the MIXER/CONFIG hint content (or a stable rendered-region signature/pixel expectation) alongside the existing behavioral checks if this correction is approved.
 
 ### Pass-3 conclusion
 
