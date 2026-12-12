@@ -27,7 +27,7 @@ PERF is one mode (`M_PERF`) containing 30 pages, divided into four remembered se
 The PERF title strip now makes the two navigation levels explicit without changing their behavior:
 
 - The left chip reads `ARP 1/4` through `ARP 4/4`, identifying which remembered set the ARP button selects. Its width is derived from the rendered label width so the set number is not truncated.
-- The right-side `SEL` label sits beside the existing within-set page count or dots, identifying SELECT as the page control.
+- The right-side `PG` marker sits beside the existing within-set page count or dots. It identifies the page position without colliding with the physical `SEL` sound-group button; the SELECT encoder remains the page-navigation control.
 - The existing page title remains between those indicators. The four-set page memory, page bounds, key meanings, parameter cards, and all button assignments remain unchanged.
 - The change is confined to the existing 20-pixel title region and its existing partial-redraw signature; no body layout or DSP code is changed.
 
@@ -83,3 +83,8 @@ This is a discoverability/organization problem, not evidence that the underlying
 - Do not change DSP, parameter IDs, ranges, storage, or automation.
 - Keep independent redraw regions and the four-card parameter strip.
 - No firmware compilation or physical-device verification was performed as part of this audit.
+
+
+## Page-marker wording clarification
+
+The compact right-side title marker is `PG`, not `SEL`. The physical panel has a separate `SEL` button for the SOUND filter group, while the rotary `SELECT` encoder moves between pages. The display now uses `PG` to identify the page counter without suggesting that the `SEL` button changes PERF pages. No control assignment or navigation behavior changes.
