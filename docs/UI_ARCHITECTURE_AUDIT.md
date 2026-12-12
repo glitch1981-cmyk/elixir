@@ -234,3 +234,17 @@ The inspected `tests/render_test.c` includes `engine_host.h` and exercises audio
 The current renderer already provides reusable UI building blocks: region-based redraw signatures, text fitting/wrapping, rounded rectangles, chips, dividers, compact parameter cards with value gauges, track-colour coding, page-group crumbs with dots, contextual help rows, list rows, and mode-specific diagrams/visualizations. Cosmetic improvements should compose and clarify these existing elements rather than introduce a parallel graphics system.
 
 No source files changed during this pass.
+
+
+### Confirmed discoverability gap: MUTE in the normal MIXER view
+
+Evidence:
+- In `ui.c`, `black_down()` maps an ordinary track-key press in MIXER/CONFIG to toggling that track's mute bit; OCT- held maps the same key to SOLO.
+- `ui_draw.c:draw_mixer()` draws four parameter bars and their labels, but no ordinary-state instruction that track keys toggle MUTE.
+- `draw_title()` shows the mode/page title and page dots; it does not add a MUTE instruction.
+- `draw_shift_legend()` appears only while `shift_menu()` is active. Its MIXER/CONFIG `VOICE / solo` line is therefore correct for the modifier-held state, but it does not teach the normal MUTE action before the user holds OCT-.
+- The grid's track labels show mute/solo state visually (muted labels are dimmed/struck; solo has a marker), but these are state indicators rather than an instruction for the track-key action.
+
+**Classification:** confirmed discoverability/usability gap, not a functional defect. The handler behavior is already tested in `tests/ui_test.c`; the missing part is a clear normal-state instruction.
+
+**Cosmetic-only candidate for the later plan:** add a compact MUTE hint in the normal MIXER/CONFIG context using existing text/help primitives and available screen space. Keep the OCT- overlay's SOLO wording and all handlers unchanged. Decide exact placement only after the full mode-by-mode hint audit.
