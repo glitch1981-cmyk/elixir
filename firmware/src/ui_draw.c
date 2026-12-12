@@ -205,7 +205,7 @@ static void title_text(char *b, uint32_t n, uint32_t *pg, uint32_t *np)
         break;
     }
     case M_MIXER:
-        put_str(b, MIXER_TITLE[(ui.page % NMIXER) / 2u], n);
+        put_str(b, MIXER_TITLE[ui.page % NMIXER], n);
         put_str(b + str_len(b), ui.page % 2u ? " (2/2)" : " (1/2)", n - str_len(b));
         break;
     case M_CONFIG: put_str(b, CONFIG_TITLE[ui.page % NCONFIG], n); break;
