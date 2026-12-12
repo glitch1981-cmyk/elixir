@@ -26,12 +26,12 @@ PERF is one mode (`M_PERF`) containing 30 pages, divided into four remembered se
 
 The PERF title strip now makes the two navigation levels explicit without changing their behavior:
 
-- The left chip reads `ARP 1/4` through `ARP 4/4`, identifying which remembered set the ARP button selects.
+- The left chip reads `ARP 1/4` through `ARP 4/4`, identifying which remembered set the ARP button selects. Its width is derived from the rendered label width so the set number is not truncated.
 - The right-side `SEL` label sits beside the existing within-set page count or dots, identifying SELECT as the page control.
 - The existing page title remains between those indicators. The four-set page memory, page bounds, key meanings, parameter cards, and all button assignments remain unchanged.
 - The change is confined to the existing 20-pixel title region and its existing partial-redraw signature; no body layout or DSP code is changed.
 
-This is a source change awaiting the workflow's UI/render tests and screenshot inspection. It is not yet a firmware build or physical-device verification.
+Run #7 passed the host UI and render tests (357 captures), but screenshot inspection exposed a truncated set label. The source correction is committed and awaits a fresh CI run and screenshot review. This is not a firmware build or physical-device verification.
 
 ## Page and encoder map
 
