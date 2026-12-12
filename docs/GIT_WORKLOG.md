@@ -170,6 +170,15 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Next: continue the UI roadmap from the cross-screen review, choosing the next small source-grounded clarity issue. Do not invent encoder-press behavior or repurpose a panel button without a complete collision audit.
 
 
+## FX/MIX send-page context — verified — 2026-12-12
+
+- Source commit `e909204ca0dec38d13a4cdb035fac3a5a14593dd` passed GitHub Actions run #19: [run 48998342756](https://github.com/glitch1981-cmyk/elixir/actions/runs/48998342756). The run tested the exact source SHA.
+- Resource generation, `ui_test`, `render_test`, and artifact upload all completed successfully. Logs report `ui_test: ok (357 shots)` and `render_test: ok`.
+- Downloaded artifact `elixir-ui-test-results` (ID `16626298493`): 357 PPM captures plus both logs. Reviewed the FX send, mixer send, and routing captures at 240 × 240; the `MIX:` title is legible without visible clipping or overlap in the reviewed pages.
+- No test failure or source correction was required. The UI source change remains title-only; both FX and MIX send access paths remain available.
+- Host-side UI/render verification is complete for this change. The proprietary JieLi firmware build, installation, and physical FM-1 verification remain outstanding.
+
+
 ## FX/MIX send-page context — 2026-12-12
 
 - Audited the duplicate send mappings in `P_FX` and `P_MIXER`: both expose the same six per-voice FX, delay, and reverb sends. Their second pages also include the corresponding global wet/level/output controls.
