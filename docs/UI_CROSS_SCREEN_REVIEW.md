@@ -80,3 +80,44 @@ Back up device data before installation and follow the repository's install inst
 ## Result
 
 The shared redraw audit found and corrected contextual encoder-card invalidation gaps. The UI source is ready for the next verification stage: reproduce the documented toolchain locally, build the firmware, run render/UI tests, inspect generated screen captures, then perform a controlled device test.
+
+
+## Cross-mode navigation audit — 2026-12-12
+
+### Source-verified navigation map
+
+| Control | Current mode / gesture | Result |
+|---|---|---|
+| HOME | HOME | PATTERNS |
+| HOME | PATTERNS | LOAD (pattern-load path) |
+| HOME | LOAD | SONG |
+| HOME | SONG | HOME |
+| HOME | Other modes | HOME |
+| SEQ | Normal | Alternates track pages (EUCLID) and STEP pages; page memory can restore the STEP side of the cycle |
+| SEQ | SHIFT | PERF → LINKS (page 28) |
+| ARP | Outside PERF | Opens PERF at its remembered/current entry page |
+| ARP | In PERF | Advances through PERFORM, SPELLS, WANDER, GLOBAL MOD and restores each set's remembered page when enabled |
+| ARP | SHIFT | Returns to track EUCLID pages |
+| FX | Any mode | Opens FX at its remembered page when page memory is enabled |
+| EDIT | Normal | Opens SOUND at MODEL |
+| EDIT | SHIFT | Toggles KEYS mode / key-playing state |
+| ENV / SCL / LFO | Any mode | Opens SOUND at AMP EG / FILTER / LFO respectively |
+| GLO | From a normal mode | Opens MIX; a tap may continue to CONFIG depending on the remembered GLO destination; holding for at least 400 ms peeks MIX/CONFIG and returns to the previous mode and page on release |
+| GLO | From MIX | Opens CONFIG |
+| GLO | SHIFT | Solos the selected track |
+| SAVE | Normal | Opens SAVE; from SAVE/LOAD toggles the opposite operation |
+| SAVE | SHIFT | Opens LOAD using the current IO type when available, otherwise KIT |
+
+### Findings
+
+1. The HOME key is a four-state cycle only across HOME → PATTERNS → LOAD → SONG → HOME. From every other mode it jumps directly to HOME. This is valid and documented in the HOME/PATTERN/SONG specification, but the same key therefore has context-dependent behavior and is not a universal one-step Back action.
+2. SEQ and ARP are dual-purpose controls: each enters a mode from outside and changes an internal destination while already inside. Their meaning depends on current mode and SHIFT state. PERF now labels its internal set/page levels, but the SEQ two-mode cycle remains discoverable mainly through learned behavior.
+3. GLO has the most stateful interaction: tap/hold, current mode, prior GLO destination, page-memory setting, and release timing all affect the final destination. The 400 ms hold is a deliberate peek/return gesture; changing it or its destination logic would risk breaking established behavior.
+4. EDIT, ENV, SCL and LFO are direct SOUND entry shortcuts, while EDIT+SHIFT has a different KEYS-mode action. These are consistent source mappings but are not represented by one common on-screen navigation legend.
+5. Mode entry uses the existing page-memory setting. A mode can reopen on a remembered page rather than its first page; this is intentional and should not be “fixed” by resetting pages on entry.
+
+### Decision
+
+No navigation logic defect was proven in this pass. The observed issue is discoverability: the panel's multi-purpose buttons and context-sensitive routes are learned rather than explained at the point of use. Do not change button assignments, mode transitions, the 400 ms GLO hold, page memory, or SHIFT shortcuts based on this audit alone.
+
+Next design pass: inspect the existing title/breadcrumb/help regions and determine whether a compact, context-sensitive navigation hint can explain only the active mode's relevant controls without obscuring the 240 × 240 content or replacing the existing parameter cards. Prototype one mode at a time and validate with UI tests and screenshot review before extending it.
