@@ -27,14 +27,15 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Removed the transient full-body SOUND parameter panel so the original contextual visualizer remains visible during encoder turns.
 - Kept the existing active-card highlight and value feedback.
 - Removed obsolete `hot_sound` state and `draw_focus_parameter()`.
-- No DSP, parameter mapping, button mapping, or persistence changes were made.
+- Audited all native SOUND visualizer branches against `sound_sig()`. Fixed the OSC model-fallback path so MODEL parameters 2–4 and `morph_amt` invalidate the SOUND body when required.
+- The fix is limited to the existing `R_BODY` signature; it preserves partial redraw and does not change DSP, parameter mapping, button mapping, or persistence.
 - Implementation details and verification limits are recorded in [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md).
 
 ## Verification status
 
 - Source changes were committed to `ui-cleanup`.
 - Firmware compilation and physical-device testing have **not** been performed for this change. Do not claim they passed.
-- Next step: inspect the SOUND redraw/signature path to confirm every visualizer refreshes from the relevant changed parameters without unnecessary full-screen redraw; then compile and test if the build environment is available.
+- Next step: compile the current `ui-cleanup` branch and run available automated/UI tests. If no suitable build environment is available, record that limitation and proceed to the FX screen-family source audit without claiming build or device verification.
 
 ## Working rules
 
