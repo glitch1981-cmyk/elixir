@@ -92,3 +92,21 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - The workflow has been added but its first GitHub Actions run has not yet been inspected; do not treat the tests as passed until the run completes and its logs/artifact are reviewed.
 - Next: inspect the Actions run for this commit, fix any environment or test failures without changing sound behavior, then review the generated screen captures.
 
+
+## Standalone UI/render CI — verified, 2026-12-12 (run #3)
+
+- GitHub Actions run #3 completed successfully on `ui-cleanup`: https://github.com/glitch1981-cmyk/elixir/actions/runs/48966155445
+- Tested commit: `002aceabce642603ab316ef11528e007522cc368` (`test: correct mixer delay send page assertion`). The change in this commit is limited to `tests/ui_test.c`; the UI implementation, DSP, and `main` were not changed by the fix.
+- Resource generation completed successfully: 13 tables generated (36,404 B RAM from 4,213 B packed), UI fonts (42,792 B), keycaps (5,757 B), and 85 factory kits.
+- UI test completed: `ui_test: ok (357 shots)`.
+- Render test completed: `render_test: ok`. This confirms the host-side render test ran; it is not a proprietary JieLi firmware build or a physical-device test.
+- Downloaded and inspected artifact `elixir-ui-test-results` (2,732,607 bytes; artifact ID `16613586120`; retained until 2026-12-26). It contains 357 PPM screen captures and both test logs. All 357 captures are exactly 240 × 240 pixels.
+- Inspected the mixer delay-send capture (`301-mixer-dly-send.ppm`), FX routing captures (`302-fx-routing.ppm`, `303-fx-routing-loop.ppm`, `304-fx-routing-dlyfx.ppm`), plus the related FX delay/send and mixer send/reverb captures. The rendered pages are present and legible at the expected resolution; no UI source change was indicated by this test failure.
+- Root cause of the initial run failure was a stale assertion in `tests/ui_test.c`: it used the wrong mixer title slot and expected `MIXER: DLY SEND` instead of the established `MIX: DLY SEND` title. Corrected in commit `002acea`; the UI itself was left unchanged.
+- The earlier CI note above stating that the first run had not yet been inspected is superseded by this completed verification.
+
+## Remaining verification boundary
+
+- Host-side resource generation, UI tests, render tests, and screenshot artifact inspection are now complete and passing on run #3.
+- The proprietary JieLi pi32v2 + AC79 firmware build, firmware installation, and physical FM-1 device verification remain unperformed. Do not report the host-side CI as a device build or hardware test.
+- Next: continue the interface work on `ui-cleanup`, preserving the approved XOX navigation / LXR-02 four-encoder rules and existing DSP behavior. Re-run this workflow after any subsequent UI changes.
