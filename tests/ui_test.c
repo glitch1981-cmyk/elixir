@@ -10186,7 +10186,7 @@ static void phase_100_16(void)
         uint8_t l[NFXPG];
         uint32_t n, j, rt = 99, ds = 99, di = 99;
         ok = NMIXER == 10u && P_MIXER[6][0] == PAR_DSEND1 && P_MIXER[7][2] == PAR_DLY_LEVEL &&
-             !strcmp(MIXER_TITLE[3], "MIXER: DLY SEND");
+             !strcmp(MIXER_TITLE[6], "MIX: DLY SEND");
         n = fx_shown(l);
         for (j = 0; j < n; j++) {
             rt = l[j] == FXPG_ROUTE ? j : rt;
