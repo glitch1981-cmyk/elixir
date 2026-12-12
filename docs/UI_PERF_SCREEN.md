@@ -31,7 +31,7 @@ The PERF title strip now makes the two navigation levels explicit without changi
 - The existing page title remains between those indicators. The four-set page memory, page bounds, key meanings, parameter cards, and all button assignments remain unchanged.
 - The change is confined to the existing 20-pixel title region and its existing partial-redraw signature; no body layout or DSP code is changed.
 
-Run #7 passed the host UI and render tests (357 captures), but screenshot inspection exposed a truncated set label. The source correction is committed and awaits a fresh CI run and screenshot review. This is not a firmware build or physical-device verification.
+Verification complete on source commit `c462647d2007b58c2965cb05574339e0e3d011e9`: GitHub Actions run #8 passed resource generation, `ui_test: ok (357 shots)`, and `render_test: ok`. All 13 PERF/PERFORM captures in artifact `16621402602` were inspected; the `ARP 1/4` set label is complete and the title/`SEL` layout is readable. This is host-side UI/render verification only, not a JieLi firmware build or physical-device test.
 
 ## Page and encoder map
 
