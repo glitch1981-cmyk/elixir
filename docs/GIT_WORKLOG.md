@@ -73,3 +73,15 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - Confirmed the existing renderer already provides the visual components needed for later cosmetic work; no new graphics framework is needed.
 - Source files and runtime behavior remain unchanged.
 - Next: finish remaining mode/page families and review navigation naming/crumb consistency before preparing the prioritized cosmetic-only change plan.
+
+
+
+## 2026-12-12 — UI navigation audit pass 6
+
+- Reviewed HOME/PATTERN, STEP, EUCLID, SOUND and FX page structures against the current UI source.
+- Recorded the HOME-to-PATTERN-to-LOAD context-dependent navigation, STEP's four pages and LOCKS exception, and EUCLID's nine-page sequence with conditional generator controls and visualized subpages.
+- Confirmed SOUND and FX page lists are intentionally dynamic: SOUND depends on the selected track/model and available sections; FX depends on the active bus and delay/filter configuration.
+- No confirmed misleading label or parameter mapping was found in these inspected paths.
+- Recorded the findings in `docs/UI_ARCHITECTURE_AUDIT.md`.
+- No firmware source or runtime behavior changed.
+- Next: finish the remaining navigation/crumb and cross-mode consistency review, then prepare the prioritized cosmetic-only plan for approval.
