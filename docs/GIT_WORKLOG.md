@@ -186,3 +186,13 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Updated the six FX send-page title strings in `firmware/src/ui_draw.c` to add a `MIX:` prefix. This signals the shared mixing context while preserving their current editability and page order.
 - Source commit: `e909204ca0dec38d13a4cdb035fac3a5a14593dd`.
 - No parameter arrays, values, routing, DSP, input handling, button assignments, or encoder mappings changed. GitHub Actions UI/render verification and screenshot review are pending.
+
+
+## MIX navigation and control audit — 2026-12-12
+
+- Completed a second source pass over SELECT page navigation, the four encoder edit path, track selection/mute/solo shortcuts, GLO entry/return behavior, mixer card labels/colors, live volume peak and pan center markers, and the two distinct master-level controls.
+- Confirmed SELECT rotation traverses the ten existing MIX pages; the four right encoders edit the exact four `P_MIXER` entries left-to-right; blank `VP_NONE` slots remain blank. No encoder-press behavior is assumed.
+- Confirmed existing shortcuts: ALGORITHM selects track; track keys mute in GLO modes; SHIFT+GLO solos; GLO opens MIX from other modes, MIX tap advances to CONFIG, and a held GLO peek returns to the previous mode/page.
+- Confirmed `VP_MASTER` (internal master level) and `VP_MVOL` (output volume) are distinct source parameters and must not be merged.
+- No evidence-backed UI or input defect was found; no firmware source or behavior changed. Details are in [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md).
+- This milestone is source/documentation audit only. It does not claim a new build, test run, artifact inspection, or physical-device verification.
