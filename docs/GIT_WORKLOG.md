@@ -9,7 +9,7 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Protected branch: `main` — do not modify or merge into it without explicit approval.
 - Upstream reference: https://github.com/dmajka/elixir
 - Current focus: SEQ is next after the completed SOUND, FX, MIX, PERF, and GEN screen audits.
-- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), and [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), and [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), and [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md).
+- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), and [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md).
 
 ## Approved interface rules
 
