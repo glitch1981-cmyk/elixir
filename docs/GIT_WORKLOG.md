@@ -141,3 +141,10 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Inspected all 13 PERF/PERFORM captures. The set chip now consistently displays the complete `ARP 1/4` label without truncation; the page title and `SEL` indicator remain separated and readable across the captured PERF pages.
 - The earlier docs-only push also completed run #9 successfully; source validation is run #8 on the exact UI-fix commit.
 - Host-side UI/render verification is complete for this correction. JieLi firmware build, installation, and physical FM-1 verification remain outstanding.
+
+
+## PERF specification status synchronized — 2026-12-12
+
+- Replaced the stale pending-verification note in `docs/UI_PERF_SCREEN.md` with the verified result from run #8 and the inspection of all 13 PERF/PERFORM screenshots.
+- No firmware source changed in this documentation-only update.
+- Next UI design gate: audit the panel input event model and the complete button press/release contract before assigning any focused-parameter-view gesture. Encoder press is not available; no existing shortcut may be silently repurposed.
