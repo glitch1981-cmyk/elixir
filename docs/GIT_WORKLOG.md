@@ -235,3 +235,13 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - The UI source branch has prior host-side UI/render CI results recorded in this worklog. Do not confuse those results with a proprietary JieLi firmware build or physical FM-1 verification.
 - From this checkpoint onward, all Elixir UI docs, tests and source changes belong in `glitch1981-cmyk/elixir:ui-cleanup`. Keep the original `dmajka/elixir` unchanged and keep Felucca BSP as a separate hardware foundation; do not use its analysis branch as the UI work repository.
 - This entry is documentation-only. No firmware source or behavior changed.
+
+
+## CONFIG category-jump control contract audit — 2026-12-12
+
+- Audited the complete panel role map and the SELECT rotation path in `ui_input()`, including button press/release handling, the 400 ms GLO hold, and CLEAR/browser/dialog precedence.
+- Confirmed SELECT is rotation-only (no encoder press); ALGORITHM, PRESETS and K1–K4 have separate existing roles. All physical panel buttons are already assigned; do not assume a free button.
+- Found one additive candidate with no existing CONFIG-specific meaning: SHIFT + SELECT rotation. In CONFIG only, it could cycle the six existing breadcrumb groups and land on their first pages (SEQ 0, MIDI 1, OUT 6, USB 9, DEV 11, SYS 15). Ordinary SELECT would continue to traverse all 17 pages. If CLEAR is open, its current SELECT target selection must retain precedence.
+- This is a proposal, not an implementation or an approved reassignment. No gesture has been committed to firmware. Await explicit approval of this exact interaction before source changes.
+- Full control contract, category boundaries, edge cases and required tests are recorded in [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md).
+- Documentation-only change. No source, DSP, sequencer, parameter, settings, MIDI, GLO behavior, or BSP code changed. No new CI/build/device validation is claimed.
