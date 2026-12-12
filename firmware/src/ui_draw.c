@@ -129,7 +129,7 @@ static void title_text(char *b, uint32_t n, uint32_t *pg, uint32_t *np)
     *pg = ui.page;
     *np = mode_pages();
     switch (ui.mode) {
-    case M_HOME: put_str(b, "PATTERN", n); break;
+    case M_HOME: put_str(b, "HOME", n); break;
     case M_PATTERN: put_str(b, "PATTERNS", n); break;
     case M_SONG:                                     /* (37: ROWS: what OCT+ does, as ACTION's) */
         put_str(b, ui.page % NSONGPG == 2u ? (song_rd[sq.song % NUM_SONGS] & 0x80u ? "ROADS: BY CHANCE" : "ROADS: AS WRITTEN")
@@ -1306,14 +1306,19 @@ static void draw_patterns(int32_t y0)
         if (used && i != sq.active && i != sq.pending)
             cv_rect(x + 5, y + 10, 3, 3, T_TEXT);
     }
-    {   /* (1.4, the user: quieter, under a rule: the page is for queuing patterns. Three columns that line up: the
-         * action, the button held, an arrow, the key: DELETE  Hold OCT-  >  Tap a pattern) */
+    {   /* Pattern tile legend and the existing COPY / PASTE / DELETE gestures. */
         static const char *const K[3][3] = {{"COPY", "Hold OCT+", "Tap a pattern"},
                                             {"PASTE", "Hold OCT+", "Tap the target"},
                                             {"DELETE", "Hold OCT-", "Tap a pattern"}};
-        cv_rect(10, 64, 220, 1, T_LINE);
+        cv_rrect(10, 58, 7, 7, 2, T_THEME, T_BG);
+        cv_text(21, 56, &AF_S, "PLAYING", T_TEXT);
+        cv_rrect(91, 58, 7, 7, 2, T_ACCENT, T_BG);
+        cv_text(102, 56, &AF_S, "QUEUED", T_TEXT);
+        cv_rect(168, 60, 3, 3, T_TEXT);
+        cv_text(177, 56, &AF_S, "USED", T_TEXT);
+        cv_rect(10, 72, 220, 1, T_LINE);
         for (i = 0; i < 3u; i++) {
-            int32_t y = 72 + (int32_t)i * 16, m = y + AF_S_CAP_Y + AF_S_CAP_H / 2;
+            int32_t y = 79 + (int32_t)i * 15, m = y + AF_S_CAP_Y + AF_S_CAP_H / 2;
             cv_text(10, y, &AF_S, K[i][0], T_THEME);
             cv_text(72, y, &AF_S, K[i][1], T_TEXT);
             cv_rect(140, m, 9, 1, T_MID);            /* (the arrow) */
