@@ -94,3 +94,43 @@ Project autosave is separate: `autosave_on` controls session/project autosave, w
 - This creates a concrete discoverability/navigation cost when returning to a setting in a different category. It is not a navigation defect: the current order, page memory, and GLO entry/peek behavior are internally consistent.
 - Design direction for a later prototype: a compact GLOBAL category index or category jump that reuses existing controls without changing CONFIG parameter pages, mappings, settings persistence, or GLO tap/hold semantics. Do not implement until the complete button contract and an unobstructed 240 × 240 layout are demonstrated.
 - No firmware source or behavior changed. Source audit/documentation only; no new CI, build, screenshot, or device verification is claimed.
+
+
+## SHIFT + SELECT category-jump candidate — control contract audit — 2026-12-12
+
+### Verified control availability
+
+- `panel.c` maps SELECT to encoder channel 0; it is rotation-only. The FM-1 input HAL exposes encoder steps, not an encoder-press event.
+- ALGORITHM is a separate encoder role used to select the active track.
+- PRESETS is a separate encoder role used by the sound/kit browser or SAVE/LOAD slot selection.
+- K1–K4 are the four live parameter-edit encoders and must retain their current role.
+- The panel buttons are all assigned. In particular, GLO already has MIXER/CONFIG tap behavior and a 400 ms hold-to-peek return path; do not overload it.
+- OCT- sets the existing SHIFT state. In `ui_input()`, the SELECT-rotation branch currently does not branch on SHIFT. The only higher-priority SELECT use is an already-open CLEAR selector, which must keep precedence.
+- The CONFIG page groups are contiguous and source-defined: SEQ page 0; MIDI pages 1–5; OUT pages 6–8; USB pages 9–10; DEV pages 11–14; SYS pages 15–16.
+
+### Candidate interaction (not yet implemented)
+
+Use **SHIFT + SELECT rotation** only while in CONFIG to jump between the six existing breadcrumb groups, landing on the first page of the selected group. Normal SELECT rotation continues to visit every individual page. This would add a faster category path without removing or replacing the existing linear page path.
+
+Expected category starts:
+- SEQ → page 0
+- MIDI → page 1
+- OUT → page 6
+- USB → page 9
+- DEV → page 11
+- SYS → page 15
+
+When CLEAR is already open, SELECT must continue to change the CLEAR target even while SHIFT is held. Browser/dialog guards and all non-CONFIG modes retain their existing behavior. GLO tap/hold and CONFIG page-memory semantics remain unchanged.
+
+### Risks and required proof before source change
+
+- Confirm the exact `ui.shift` lifetime and the precedence of `ui.clear_open` in the input path (source inspection completed; encode this in tests).
+- Test forward/backward category cycling at all six boundaries, including wrap/clamp policy; the proposed behavior cycles categories.
+- Test that normal SELECT still visits all 17 pages one by one.
+- Test that SHIFT+SELECT outside CONFIG retains its previous behavior.
+- Test that SHIFT+SELECT with CLEAR open still changes the CLEAR selection, not the CONFIG category.
+- Test GLO tap/hold, page memory, encoder mapping, and all existing CONFIG parameter-card values remain unchanged.
+- Confirm the breadcrumb, title and body redraw signatures update correctly after a category jump. No additional screen region or framebuffer is required.
+- No control is considered approved for reassignment. This is an additive gesture proposal using a previously undifferentiated modifier/encoder combination; implement only after the user approves this exact interaction.
+
+No firmware source, parameter mapping, settings persistence, MIDI behavior, GLO behavior, or BSP code changed in this audit.
