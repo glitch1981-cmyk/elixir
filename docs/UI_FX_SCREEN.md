@@ -71,3 +71,10 @@ Inspected `firmware/src/ui.c`, `firmware/src/ui_draw.c`, and `firmware/src/ui_vi
 - Changed only the last breadcrumb label from `SND` to `MIX` because it groups routing and all sends.
 - Source commit: `f3ef8320396925c41c53222d11e0b8ca7e2cd054`.
 - No firmware build or physical-device test has been performed.
+
+
+## Send-page ownership cue — 2026-12-12
+
+The FX mode retains its existing send pages and all four editable cards. Their titles now begin with `MIX:` (`MIX: FX SEND`, `MIX: DELAY SEND`, `MIX: REVERB SEND`, with the existing 1/2 and 2/2 suffixes). This makes the shared MIX ownership visible while the user is browsing effect processing in FX.
+
+The change is title text only. FX send pages remain available and editable; MIX retains its matching channel-oriented pages. No page order, parameter array, routing, encoder mapping, DSP, or button behavior changed. Host-side UI/render verification is pending.
