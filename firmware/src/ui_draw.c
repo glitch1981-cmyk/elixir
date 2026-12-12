@@ -324,9 +324,11 @@ static void draw_title(void)
         /* ARP selects one of four remembered sets; SELECT moves within that set. */
         static const char *const SET[NPSET] = {"ARP 1/4", "ARP 2/4", "ARP 3/4", "ARP 4/4"};
         uint32_t set = perf_set();
-        cv_rrect(34, 2, 39, 16, 4, T_SURF, T_BG);
-        cv_text_fit(37, CAP_IN(S, 16) + 2, &AF_S, SET[set], T_THEME, T_SURF, 33);
-        cv_text_fit(78, CAP_IN(S, 20), &AF_S, b, T_TEXT, T_BG, np > 8u ? 96 : 120);
+        int32_t chip_w = text_w(&AF_S, SET[set]) + 8;
+        int32_t title_x = 34 + chip_w + 5;
+        cv_rrect(34, 2, chip_w, 16, 4, T_SURF, T_BG);
+        cv_text(37, CAP_IN(S, 16) + 2, &AF_S, SET[set], T_THEME);
+        cv_text_fit(title_x, CAP_IN(S, 20), &AF_S, b, T_TEXT, T_BG, 178 - title_x - 4);
     } else
         cv_text_fit(34, CAP_IN(S, 20), &AF_S, b, T_TEXT, T_BG, np > 8u ? 158 : 236 - 34 - (int32_t)np * 7 - 4);
     if (np > 8u && !mo && !ovl) {                    /* the page: n / pages (many: the sound pages) */
