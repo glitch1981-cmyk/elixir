@@ -22,3 +22,15 @@
 ## Next task
 
 Begin a source-level audit of the original UI architecture on this exact baseline. Identify navigation modes, page definitions, physical input routing, display rendering, and test coverage. Do not modify source during the audit.
+
+
+## 2026-12-12 — Resume checkpoint: visible UI hints
+
+- Current working point: repository `glitch1981-cmyk/elixir`, branch `main`.
+- Audit document: `docs/UI_ARCHITECTURE_AUDIT.md`.
+- Completed through pass 3: structural UI map, physical-control/navigation behavior, and first comparison of visible hints against handlers.
+- Confirmed finding: MIXER/CONFIG legend displays `VOICE / solo`, but ordinary track-key press toggles MUTE; SOLO requires `OCT- + VOICE`. This is a hint/label defect, not a handler defect.
+- Existing test coverage verifies mute/solo behavior but does not directly verify the semantic content of the displayed hint.
+- No firmware source or runtime behavior has been changed.
+- Next action: continue the mode-by-mode hint audit in `ui_draw.c`, cross-check each displayed control hint against `ui.c` handlers and tests, and record only evidence-backed findings in the audit document.
+- Resume rule: when the user says **“Гит”**, continue from this exact checkpoint on `main`; do not restart the audit, switch branches, or revive the deprecated `ui-cleanup` work.
