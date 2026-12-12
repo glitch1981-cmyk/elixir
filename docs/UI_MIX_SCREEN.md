@@ -80,3 +80,8 @@ Inspected `firmware/src/ui.c` and `firmware/src/ui_draw.c` on `ui-cleanup`.
 - Found that second-page titles hid the global parameters included alongside voices 5–6. Added page-specific title text only; no parameter mapping or audio behavior changed.
 - Source commits: `4ebfff7f0411023b9be2bd756333bbf3092b5481` and `4f1fff0c1326cdb86618612db00a3dc82a7ebc42`.
 - No firmware build or physical-device test has been performed.
+
+
+## Shared send access context — 2026-12-12
+
+FX and MIX intentionally continue to expose the same per-voice send parameter arrays. MIX is the dedicated channel-balance workspace; FX keeps its send access alongside effect processing and routing. To make this relationship clearer without removing either access path, the FX send-page titles now carry a `MIX:` prefix. The MIX page titles and all mappings remain unchanged.
