@@ -1281,6 +1281,16 @@ static void draw_keys(int32_t y0)
     }
 }
 
+static int pattern_used(const pattern_t *p)
+{
+    uint32_t t, b;
+    for (t = 0; t < NTRACK; t++)
+        for (b = 0; b < 4u; b++)
+            if (p->main[t][b])
+                return 1;
+    return 0;
+}
+
 static void draw_patterns(int32_t y0)
 {
     uint32_t i;
@@ -1288,8 +1298,7 @@ static void draw_patterns(int32_t y0)
     for (i = 0; i < NUM_PATTERN; i++) {
         int32_t x = 4 + (int32_t)(i % 16u) * 14 + (int32_t)(i % 16u / 4u) * 2, y = 4 + (int32_t)(i / 16u) * 26;
         const pattern_t *p = &pat[i];
-        int used = p->main[0][0] | p->main[1][0] | p->main[2][0] | p->main[3][0] | p->main[4][0] | p->main[5][0] |
-                   p->main[6][0] | p->main[0][1] | p->main[3][1] | p->main[5][1];
+        int used = pattern_used(p);
         uint16_t c = i == sq.active ? T_THEME : i == sq.pending ? T_ACCENT : used ? T_RAISE : T_SURF;
         cv_rrect(x, y, 13, 21, 2, c, T_BG);
         if (i / 16u == ui.bank)
@@ -2206,11 +2215,15 @@ static void draw_body(void)
         s = sig_add(3, ui.kb_sel | kit_loaded << 9 | kset.kbslots << 15);
     } else {
         switch (ui.mode) {
-        case M_PATTERN:
+        case M_PATTERN: {
+            uint32_t i;
             fn = draw_patterns;
             s = sig_add(4, sq.active | sq.pending << 8 | ui.bank << 16);
             s = sig_add(s, pat[sq.active].kit | (uint32_t)kit_names[pat_kit(&pat[sq.active])][0] << 8);
+            for (i = 0; i < NUM_PATTERN; i++)
+                s = sig_add(s, pattern_used(&pat[i]));
             break;
+        }
         case M_SONG:
             fn = draw_song;
             s = sig_add(5, ui.song_row | sq.song << 8 | (sq.song_mode && sq.running ? sq.song_pos : 0xFFu) << 16 |
