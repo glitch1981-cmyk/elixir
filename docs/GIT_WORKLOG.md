@@ -110,3 +110,13 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Host-side resource generation, UI tests, render tests, and screenshot artifact inspection are now complete and passing on run #3.
 - The proprietary JieLi pi32v2 + AC79 firmware build, firmware installation, and physical FM-1 device verification remain unperformed. Do not report the host-side CI as a device build or hardware test.
 - Next: continue the interface work on `ui-cleanup`, preserving the approved XOX navigation / LXR-02 four-encoder rules and existing DSP behavior. Re-run this workflow after any subsequent UI changes.
+
+
+## PERF navigation clarity — 2026-12-12
+
+- Updated the existing PERF title strip in `firmware/src/ui_draw.c`: a left-side `ARP 1/4` … `ARP 4/4` chip identifies the active remembered set; a `SEL` label is placed beside the existing within-set page count/dots.
+- Kept the existing page title between the two navigation indicators. This makes the two existing actions discoverable: ARP changes set; SELECT changes page.
+- No navigation logic, page memory, parameter mappings, encoder behavior, key/LED meanings, DSP, sequencer, storage, or persistence was changed.
+- The change uses the existing title region and redraw path only; the four encoder cards and body layout are untouched.
+- Source commit: `8d21c366de75fef53a283b9cfd63e974ab294a5c`; PERF specification commit: `784f95161b2bc702a9725ae8d3e684fe770687bb`.
+- Verification is pending: GitHub Actions should run on the source update. Review the new PERF screenshots and both test logs before calling this milestone passed. The JieLi firmware build and physical FM-1 verification remain separate and unperformed.
