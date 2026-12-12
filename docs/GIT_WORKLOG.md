@@ -46,3 +46,11 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - Audit first; prepare a concrete, prioritized UI-only plan; obtain user approval before source changes.
 - Validate visible changes with existing UI/render tests and add focused regression coverage where appropriate.
 - This checkpoint is documentation-only; firmware source remains unchanged.
+
+
+## 2026-12-12 — Audit correction recorded
+
+- Rechecked the MIXER/CONFIG `VOICE / solo` label in its actual display context.
+- The label appears in the OCT-/SHIFT-held overlay, where SOLO is the correct action. The previous pass-3 claim that this was a confirmed defect is withdrawn pending a separate check of the normal, non-shift screen.
+- Clarified that `tests/render_test.c` validates audio rendering, while `tests/ui_test.c` drives the UI and captures framebuffer screenshots.
+- No firmware source changes.
