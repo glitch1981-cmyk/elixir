@@ -85,3 +85,17 @@ Inspected `firmware/src/ui.c` and `firmware/src/ui_draw.c` on `ui-cleanup`.
 ## Shared send access context — 2026-12-12
 
 FX and MIX intentionally continue to expose the same per-voice send parameter arrays. MIX is the dedicated channel-balance workspace; FX keeps its send access alongside effect processing and routing. To make this relationship clearer without removing either access path, the FX send-page titles now carry a `MIX:` prefix. The MIX page titles and all mappings remain unchanged.
+
+
+## Navigation and control audit — 2026-12-12
+
+A second source pass checked the actual input path and the visible mixer control labels:
+
+- SELECT encoder rotation moves through the ten MIX pages in order and clamps at the first/last page; there is no encoder press action.
+- The four right-side encoders edit the four entries from the existing `P_MIXER` row, left-to-right. Empty `VP_NONE` slots are intentionally blank; no hidden fifth control is implied.
+- ALGORITHM encoder rotation selects the track. Track keys retain their GLO-mode mute behavior; SHIFT+GLO solos the selected track. These are existing Elixir controls, not new MIX-specific assignments.
+- GLO from another mode opens MIX; tapping GLO while in MIX opens CONFIG. Holding GLO from a mode that was peeked returns to that prior mode/page. Existing behavior is retained.
+- MIX bar labels are the corresponding voice abbreviations in track colors. Global controls use their own parameter names and theme color. Voice volume bars retain the live peak marker; pan bars retain the center reference.
+- `VP_MASTER` and `VP_MVOL` are distinct controls: the former reads the internal master level (`master_q12`), while the latter reads output volume (`out_vol`). Their existing separate page positions are preserved.
+
+Result: no source defect or safe, evidence-backed interaction change was found in this pass. The current ten-page structure is internally consistent with the input model and existing Elixir shortcuts. No firmware source, DSP, parameter mapping, input assignment, or behavior changed. This is a source/documentation audit only; the previous UI/render CI result remains the latest automated verification.
