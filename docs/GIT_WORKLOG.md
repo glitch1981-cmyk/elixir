@@ -8,8 +8,8 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Working branch: `ui-cleanup`
 - Protected branch: `main` — do not modify or merge into it without explicit approval.
 - Upstream reference: https://github.com/dmajka/elixir
-- Current focus: GLOBAL is next after the completed SOUND, FX, MIX, PERF, GEN, SEQ, and HOME/PATTERN/SONG screen audits.
-- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md), [UI_SEQ_SCREEN.md](UI_SEQ_SCREEN.md), and [UI_HOME_PATTERN_SONG_SCREEN.md](UI_HOME_PATTERN_SONG_SCREEN.md).
+- Current focus: final cross-screen consistency review and build/device verification planning after the completed SOUND, FX, MIX, PERF, GEN, SEQ, HOME/PATTERN/SONG, and GLOBAL/CONFIG audits.
+- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md), [UI_SEQ_SCREEN.md](UI_SEQ_SCREEN.md), and [UI_HOME_PATTERN_SONG_SCREEN.md](UI_HOME_PATTERN_SONG_SCREEN.md), plus [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md).
 
 ## Approved interface rules
 
@@ -39,13 +39,14 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Audited HOME/PATTERN/SONG, the HOME-button navigation cycle, 32 pattern slots in two banks, copy/delete/save/load behavior, 64 songs with 64 rows, row repeat/insert/delete, and ROADS playback. Clarified HOME's title, added direct PLAYING/QUEUED/USED labels to the pattern browser, corrected its used-marker scan to cover all seven tracks and four bars, and added the corresponding 32-slot usage state to its partial-redraw signature. Added [UI_HOME_PATTERN_SONG_SCREEN.md](UI_HOME_PATTERN_SONG_SCREEN.md). No pattern/song engine, storage, button, or encoder semantics changed. UI commits: `fe16271d02be8e48aad37294732dad50c952b229` and `4195ea856d65ca05203af2cd23bf302103cf765a`; specification commit: `bf70638716a2c432fb4e9dbbd2b3e1e4bb474d55`.
 - Added [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md). MIX title commits: `4ebfff7f0411023b9be2bd756333bbf3092b5481` and `4f1fff0c1326cdb86618612db00a3dc82a7ebc42`; MIX specification commit: `2841602df2c6da6a3c0cefaa5d433d1d903660e4`.
 - SOUND signature fix commit: `3f6b21412a7b11dbd093a17d4df16253a0770301`; SOUND audit documentation commit: `131f2f17b5ac91c48bf162c06360f0c14166a92e`.
+- Audited all 17 GLOBAL/CONFIG pages, their six breadcrumb groups, GLO tap/hold navigation, MIDI input/output and Program Change settings, USB stem mix, remote channels/modes, device settings, LOAD diagnostics, About, and partial-redraw dependencies. Confirmed device settings are stored separately from project/session autosave in the A/B-protected settings object; writes are deferred until stopped and one second after the last change. Fixed the DEVICE help text so it explains all four visible controls (LEDS, AUTOSAVE, ACCEL, COLORS). Added [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md). No settings, parameter mappings, shortcuts, MIDI behavior, persistence timing, or project format changed. Source commit: `3ac125478d1721e7a926615d0292846ec8254f3e`; audit documentation commit: `946d1e919d5fbb28188c50c8643335749daa8c43`.
 
 ## Verification status
 
 - Source changes were committed to `ui-cleanup`.
 - Firmware compilation and physical-device testing have **not** been performed. GitHub Actions has no status checks for these commits; the repository release workflow runs only on `v*` tags, so do not create a tag merely to trigger a release build.
 - No local firmware build environment is available in this workflow. Do not claim compilation or tests passed.
-- Next step: audit GLOBAL / CONFIG pages, persistent settings, shortcuts and contextual help, especially the interaction between UI clarity and existing control assignments. Keep current mappings intact. Arrange a real firmware build and device verification before treating the UI work as finished.
+- Next step: perform a final cross-screen consistency review (titles, breadcrumbs, encoder-card labels, redraw signatures, contextual help, and shortcut consistency), then establish a reproducible firmware build and physical-device verification path. Keep current mappings intact.
 
 ## Working rules
 
