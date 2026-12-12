@@ -1,0 +1,60 @@
+name: UI and render tests
+
+on:
+  push:
+    branches: [ui-cleanup]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install font build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfreetype-dev libharfbuzz-dev libfribidi-dev libraqm-dev
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip Pillow fontTools
+
+      - name: Generate firmware and UI headers
+        run: PYTHON=python ./tools/gen.sh
+
+      - name: Build and run UI test
+        run: |
+          mkdir -p build/shots
+          cc -O1 -I build/gen -I firmware/src tests/ui_test.c -o build/ui_test -lm -w
+          build/ui_test build/shots > build/ui_test.log 2>&1 || {
+            tail -80 build/ui_test.log
+            exit 1
+          }
+          tail -1 build/ui_test.log
+
+      - name: Build and run render test
+        run: |
+          cc -O2 -I build/gen -I firmware/src tests/render_test.c -o build/render_test -lm -w
+          build/render_test build/ | tee build/render_test.log
+
+      - name: Upload UI captures and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: elixir-ui-test-results
+          path: |
+            build/shots/
+            build/ui_test.log
+            build/render_test.log
+          if-no-files-found: warn
+          retention-days: 14
