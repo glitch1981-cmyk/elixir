@@ -168,3 +168,12 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Updated `docs/UI_PERF_SCREEN.md` to record the verified result. No further source change was needed.
 - This completes host-side UI/render verification for the `PG` wording change. The proprietary JieLi firmware build, installation, and physical FM-1 verification remain outstanding.
 - Next: continue the UI roadmap from the cross-screen review, choosing the next small source-grounded clarity issue. Do not invent encoder-press behavior or repurpose a panel button without a complete collision audit.
+
+
+## FX/MIX send-page context — 2026-12-12
+
+- Audited the duplicate send mappings in `P_FX` and `P_MIXER`: both expose the same six per-voice FX, delay, and reverb sends. Their second pages also include the corresponding global wet/level/output controls.
+- Kept both access paths. The navigation proposal identifies MIX as the primary channel-level mixing workspace, but removing FX send pages would violate the no-lost-access-path rule until a replacement overview is designed and tested.
+- Updated the six FX send-page title strings in `firmware/src/ui_draw.c` to add a `MIX:` prefix. This signals the shared mixing context while preserving their current editability and page order.
+- Source commit: `e909204ca0dec38d13a4cdb035fac3a5a14593dd`.
+- No parameter arrays, values, routing, DSP, input handling, button assignments, or encoder mappings changed. GitHub Actions UI/render verification and screenshot review are pending.
