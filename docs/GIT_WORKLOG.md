@@ -8,7 +8,7 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Working branch: `ui-cleanup`
 - Protected branch: `main` — do not modify or merge into it without explicit approval.
 - Upstream reference: https://github.com/dmajka/elixir
-- Current focus: final cross-screen consistency review and build/device verification planning after the completed SOUND, FX, MIX, PERF, GEN, SEQ, HOME/PATTERN/SONG, and GLOBAL/CONFIG audits.
+- Current focus: reproduce the documented firmware toolchain, build, run render/UI tests, inspect generated 240 × 240 screen captures, then verify on a physical device. The cross-screen review is complete; see [UI_CROSS_SCREEN_REVIEW.md](UI_CROSS_SCREEN_REVIEW.md).
 - Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md), [UI_PERF_SCREEN.md](UI_PERF_SCREEN.md), [UI_GEN_SCREEN.md](UI_GEN_SCREEN.md), [UI_SEQ_SCREEN.md](UI_SEQ_SCREEN.md), and [UI_HOME_PATTERN_SONG_SCREEN.md](UI_HOME_PATTERN_SONG_SCREEN.md), plus [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md).
 
 ## Approved interface rules
@@ -41,12 +41,20 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - SOUND signature fix commit: `3f6b21412a7b11dbd093a17d4df16253a0770301`; SOUND audit documentation commit: `131f2f17b5ac91c48bf162c06360f0c14166a92e`.
 - Audited all 17 GLOBAL/CONFIG pages, their six breadcrumb groups, GLO tap/hold navigation, MIDI input/output and Program Change settings, USB stem mix, remote channels/modes, device settings, LOAD diagnostics, About, and partial-redraw dependencies. Confirmed device settings are stored separately from project/session autosave in the A/B-protected settings object; writes are deferred until stopped and one second after the last change. Fixed the DEVICE help text so it explains all four visible controls (LEDS, AUTOSAVE, ACCEL, COLORS). Added [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md). No settings, parameter mappings, shortcuts, MIDI behavior, persistence timing, or project format changed. Source commit: `3ac125478d1721e7a926615d0292846ec8254f3e`; audit documentation commit: `946d1e919d5fbb28188c50c8643335749daa8c43`.
 
+## Cross-screen review — completed
+
+- Added [UI_CROSS_SCREEN_REVIEW.md](UI_CROSS_SCREEN_REVIEW.md), covering shared titles/breadcrumbs, page mappings, encoder cards, contextual help, partial redraw, navigation constraints, and build/test readiness.
+- Corrected encoder-card invalidation dependencies in `firmware/src/ui_draw.c`. Card signatures now account for delay type/sync, DJ filter type, delay/reverb routing for the LOOP display, selected modulation-link context, resolved morph-kit name, step-note lock state, and the current lock-list signature.
+- These corrections address cases where the body region refreshed but a card label or formatted value could remain stale. They are display-only; parameter mappings, ranges, DSP, sequencing, persistence, and controls are unchanged.
+- Clarified renderer comments to state that SOUND, FX, and CONFIG share the breadcrumb region.
+- Source commits: `4c26056cc30e8a208ea17d0f2741e3876cd0e997` and `d4384062f349fb21aec1eacfed1c75f1af039407`; review document commit: `b1c02ad251ffb74dcf8ec4c29a8af589dfb34271`.
+
 ## Verification status
 
 - Source changes were committed to `ui-cleanup`.
 - Firmware compilation and physical-device testing have **not** been performed. GitHub Actions has no status checks for these commits; the repository release workflow runs only on `v*` tags, so do not create a tag merely to trigger a release build.
 - No local firmware build environment is available in this workflow. Do not claim compilation or tests passed.
-- Next step: perform a final cross-screen consistency review (titles, breadcrumbs, encoder-card labels, redraw signatures, contextual help, and shortcut consistency), then establish a reproducible firmware build and physical-device verification path. Keep current mappings intact.
+- Next step: reproduce the documented JieLi pi32v2 + AC79 SDK build environment, run the README's render_test and ui_test commands, inspect build/shots at 240 × 240, then arrange physical-device verification. Preserve current mappings and controls.
 
 ## Working rules
 
