@@ -320,6 +320,13 @@ static void draw_title(void)
         x -= text_w(&AF_S, "SAVE") + 4;
         cv_text(x, CAP_IN(S, 20), &AF_S, "SAVE", T_THEME);
         cv_text_fit(34, CAP_IN(S, 20), &AF_S, b, T_TEXT, T_BG, x - 34 - 8);
+    } else if (ui.mode == M_PERF && !mo && !ovl) {
+        /* ARP selects one of four remembered sets; SELECT moves within that set. */
+        static const char *const SET[NPSET] = {"ARP 1/4", "ARP 2/4", "ARP 3/4", "ARP 4/4"};
+        uint32_t set = perf_set();
+        cv_rrect(34, 2, 39, 16, 4, T_SURF, T_BG);
+        cv_text_fit(37, CAP_IN(S, 16) + 2, &AF_S, SET[set], T_THEME, T_SURF, 33);
+        cv_text_fit(78, CAP_IN(S, 20), &AF_S, b, T_TEXT, T_BG, np > 8u ? 96 : 120);
     } else
         cv_text_fit(34, CAP_IN(S, 20), &AF_S, b, T_TEXT, T_BG, np > 8u ? 158 : 236 - 34 - (int32_t)np * 7 - 4);
     if (np > 8u && !mo && !ovl) {                    /* the page: n / pages (many: the sound pages) */
@@ -327,10 +334,14 @@ static void draw_title(void)
         put_int(d, (int32_t)pg + 1);
         put_str(d + str_len(d), "/", sizeof d - str_len(d));
         put_int(d + str_len(d), (int32_t)np);
+        if (ui.mode == M_PERF)
+            cv_text(178, CAP_IN(S, 20), &AF_S, "SEL", T_MID);
         cv_text_r(236, CAP_IN(S, 20), &AF_S, d, T_MID, T_BG);
     } else if (np > 1u && !mo && !ovl) {             /* .. or dots */
         uint32_t i;
         int32_t x = 236 - (int32_t)np * 7;
+        if (ui.mode == M_PERF)
+            cv_text(178, CAP_IN(S, 20), &AF_S, "SEL", T_MID);
         for (i = 0; i < np; i++)
             cv_rrect(x + (int32_t)i * 7, 8, 5, 5, 2, i == pg ? T_THEME : T_DIM, T_BG);
     }
