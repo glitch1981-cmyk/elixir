@@ -272,3 +272,41 @@ Evidence:
 The current firmware already has compact text/help rows, theme-coloured terms, rounded cards, dividers, page dots, group crumbs, value bars, track-colour markers, state indicators and mode-specific diagrams. The eventual proposal should use these existing pieces and preserve the renderer's region invalidation/partial redraw behavior.
 
 This pass is a source-and-handler audit only. No firmware source, mappings or runtime behavior changed.
+
+
+
+## Navigation and page-structure audit — pass 6
+
+### HOME
+- HOME is presented as the PATTERN page: the title is "PATTERN", its four parameter controls are BPM, SHUFFLE, TRACK LENGTH and TRACK VOLUME, and its body uses the pattern grid.
+- HOME/PATTERN navigation is intentionally short: HOME button cycles HOME to PATTERN and back; from PATTERN the same button opens LOAD. This is a context-dependent transition and should be represented clearly in any future navigation guide.
+- No source or handler changes proposed.
+
+### STEP
+- STEP has four pages: STEP, TRIG, RATCHET and LOCKS.
+- The first three retain the step grid as the main body; LOCKS replaces it with a dedicated lock list.
+- The title includes the selected step number, so page context and step context are both visible.
+- The four knob groups are materially different: note/length/volume/shift; probability/condition/flam; ratchet count/shape/rate/fade; lock row/parameter/value.
+- Track-key/grid interaction is context-sensitive: selecting a different step selects it; pressing the selected step toggles it. This distinction is important for any future explanatory hint.
+- No confirmed functional or label mismatch in the inspected STEP paths.
+
+### EUCLID / track sequencing pages
+- Nine pages are ordered TRACK, GENERATOR, ACTION, MELODY (1/2), MELODY (2/2), SCALE, GROOVE, BOUNCE and TIME STRETCH.
+- The normal body is the grid. GROOVE, BOUNCE, both MELODY pages and SCALE switch to dedicated visualizations; generator-pop and ACTION can also replace the ordinary page body contextually.
+- Parameter availability changes with generator type. EUCLID exposes its length/steps/rotation controls; GEN OFF exposes NUDGE; GRIDS and EUCLID add their own ACTION-page controls.
+- ACTION's title changes to explain the pending OCT+ action (DICE, COMMIT, UNDO or RESET), and special labels distinguish GRIDS MAP and EUCLID 2. These are deliberate contextual labels, not static page names.
+- This page family has the highest context sensitivity reviewed so far. A future UI guide should distinguish the stable page order from conditional controls and body views.
+- No confirmed misleading label found in the inspected paths.
+
+### SOUND and FX structure
+- SOUND pages are generated dynamically per selected track and model/voice. The page list follows a fixed section order but omits empty or unheard sections; some sections can have two halves. The title shows the section and, where needed, its half-page number. This is functional, but page positions are not globally fixed across tracks.
+- SOUND draws its visualization, section crumbs and step strip as separate regions. This gives useful context, though the dynamic page count can make navigation feel different after changing tracks.
+- FX pages are also dynamic. The FX type may add/remove the type-specific parameter page; delay type changes the visible delay pages; TAPE/GRAIN variants add contextual pages; RING adds a second master-filter page. The page order ends with ROUTING followed by FX SEND, DELAY SEND and REVERB SEND groups.
+- FX titles distinguish split pages and special variants (including GRAIN and RING). Page count/order therefore depends on active effect configuration.
+- Existing crumbs and page dots communicate local position, but neither dynamic family has a single invariant page map. A later cosmetic proposal should improve orientation without making the dynamic page model appear fixed.
+- No confirmed incorrect title or parameter mapping found in the inspected SOUND/FX structure.
+
+### Pass 6 conclusion
+1. HOME, STEP and EUCLID use the same general grid-first approach but have distinct contextual exceptions; the UI should explain those differences without flattening them into one navigation rule.
+2. SOUND and FX are intentionally dynamic page families. Their navigation should be made easier to understand through existing crumbs, titles and compact help—not by changing page availability or the underlying traversal.
+3. No firmware source, mappings, graphics primitives, DSP, sequencer behavior or runtime behavior changed in this pass.
