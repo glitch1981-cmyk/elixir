@@ -655,8 +655,11 @@ static const uint16_t P_MIXER[NMIXER][4] = {{PAR_VOL1, PAR_VOL2, PAR_VOL3, PAR_V
                                             {PAR_DSEND1 + 4, PAR_DSEND1 + 5, PAR_DLY_LEVEL, VP_NONE},   /* .. Phase 16) */
                                             {PAR_REV_SEND1, PAR_REV_SEND1 + 1, PAR_REV_SEND1 + 2, PAR_REV_SEND1 + 3},
                                             {PAR_REV_SEND1 + 4, PAR_REV_SEND1 + 5, PAR_REV_LEVEL, VP_MVOL}};
-static const char *const MIXER_TITLE[NMIXER / 2u] = {"MIXER: VOLUME", "MIXER: PAN", "MIXER: FX SEND",
-                                                     "MIXER: DLY SEND", "MIXER: REV SEND"};   /* (Phase 12: REV, so (1/2) fits) */
+static const char *const MIXER_TITLE[NMIXER] = {"MIX: VOLUME", "MIX: VOL + FX/MASTER",
+                                                       "MIX: PAN", "MIX: PAN + REV",
+                                                       "MIX: FX SEND", "MIX: FX SEND + WET",
+                                                       "MIX: DLY SEND", "MIX: DLY SEND + LVL",
+                                                       "MIX: REV SEND", "MIX: REV SEND + OUT"};
 #define NCONFIG 17u
 static const uint16_t P_CONFIG[NCONFIG][4] = {
     {PAR_BPM, PAR_SHUFFLE, PAR_FOLLOW, VP_PLAY},     /* (37: Play in place of Kit chg) */
