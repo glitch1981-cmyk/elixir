@@ -122,6 +122,7 @@ static void draw_header(void)
     cv_blit(0, 0);
 }
 
+static const char *const GEN_NAME[NGEN];
 /* ------------------------------------------------------------- title --- */
 static void title_text(char *b, uint32_t n, uint32_t *pg, uint32_t *np)
 {
