@@ -19,7 +19,7 @@
 #define ROW_H 16
 #define BARS_Y (BODY_Y + NTRACK * ROW_H)
 #define BARS_H (BODY_H - NTRACK * ROW_H)
-#define CRUMB_H 24                                   /* (1.4.1: the sound and FX pages' crumbs, the body's top) */
+#define CRUMB_H 24                                   /* (1.4.1: SOUND, FX and CONFIG breadcrumbs at the body's top) */
 #define SOUND_VIZ_H 120                              /* (the crumbs and the picture; the steps' thin strip below) */
 
 enum { R_HDR, R_TITLE, R_LABELS, R_BARS, R_BODY, R_STRIP, R_CRUMB, R_CARD0, R_COL0 = R_CARD0 + 4, NREG = R_COL0 + 16 };
@@ -1888,8 +1888,8 @@ static void draw_config_help(int32_t y0)
     }
 }
 
-/* 1.4.1: the crumbs. The sound and FX pages in groups, the group shown lit, dots under it for its pages (as the
- * sequencer's): where you are in 19 pages, and what's on either side. Sound: the synth's order, as the sound buttons
+/* 1.4.1: the crumbs. SOUND, FX and CONFIG pages are grouped, the current group is lit, and dots show its pages:
+ * where you are and what's on either side. Sound: the synth's order, as the sound buttons
  * (SRC: EDIT; FLT, SHP: SEL; ENV: ENV; MOD, FX: LFO). FX: the FX button's pages */
 enum { CG_SRC, CG_FLT, CG_SHP, CG_ENV, CG_MOD, CG_FX, NCG_SND };
 static const char *const CR_SND[NCG_SND] = {"SRC", "FLT", "SHP", "ENV", "MOD", "FX"};
@@ -3548,6 +3548,14 @@ static void draw_card(uint32_t k, uint32_t p)
     s = sig_add(s, ui.msel | (uint32_t)pfs.m[p >= VP_M1 && p <= VP_M4 ? p - VP_M1 : ui.msel & 3u].par << 4 |
                        (uint32_t)shown_pat()->gen[ui.track][0] << 20 |
                        (uint32_t)(shown_pat()->rat[ui.track][ui.step & 63u] & RAT_BOUNCE) << 21);
+    /* Card labels/units can change while the parameter and raw value stay the same. Keep those display contexts
+     * in the card signature: Grain remaps delay labels/units, RING changes the DJ filter's labels/units, and a
+     * link's amount is formatted according to the selected link's effect. */
+    s = sig_add(s, par[PAR_FX_DELAY_TYPE] | (uint32_t)pfs.dj_ftype << 8);
+    if (p == VP_LAMT) {
+        const uint8_t *l = shown_pat()->link[ui.link & 7u];
+        s = sig_add(s, ui.link | (uint32_t)l[0] << 8 | (uint32_t)l[1] << 16 | (uint32_t)l[2] << 24);
+    }
     s = sig_add(s, ins[track_voice(ui.track)].type | (uint32_t)idle << 8);   /* (27a: the insert's knobs are named
                                                                               * by its type) */
     card_name(nm, sizeof nm, p);
