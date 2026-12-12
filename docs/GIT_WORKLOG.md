@@ -85,3 +85,15 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - Recorded the findings in `docs/UI_ARCHITECTURE_AUDIT.md`.
 - No firmware source or runtime behavior changed.
 - Next: finish the remaining navigation/crumb and cross-mode consistency review, then prepare the prioritized cosmetic-only plan for approval.
+
+
+
+## 2026-12-12 — Cross-mode navigation audit pass 7
+
+- Reviewed the navigation indicators used by SOUND, FX and CONFIG against the title/page indicators used by the other modes.
+- Confirmed that crumb groups correspond to the existing sound-button families, FX page families and CONFIG setting groups; dynamic page counts follow the pages actually available.
+- No confirmed crumb/order mismatch found. The different navigation presentations reflect different mode structures and should not be flattened into a single framework.
+- Recorded the shared visual-grammar opportunity: make location, group, page and available action easier to read while preserving each mode's existing navigation model.
+- The previously recorded normal MIXER/CONFIG MUTE discoverability gap remains the only confirmed actionable hint issue.
+- Updated `docs/UI_ARCHITECTURE_AUDIT.md`; no firmware source or runtime behavior changed.
+- Next: consolidate the audit findings into a prioritized, cosmetic-only proposal for review before any source edits.
