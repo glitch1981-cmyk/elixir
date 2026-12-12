@@ -214,3 +214,12 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Decision: do not add a generic persistent hint strip. Identify a specific undiscoverable action and reuse existing title/body space only when it can be explained without hiding content. No source or behavior changed.
 - Details: [UI_CROSS_SCREEN_REVIEW.md](UI_CROSS_SCREEN_REVIEW.md).
 - Source/design audit only; no new CI, firmware build, or physical-device verification is claimed.
+
+
+## GLOBAL navigation discoverability audit — 2026-12-12
+
+- Rechecked CONFIG's 17-page source map, `P_CONFIG`, breadcrumb grouping, and SELECT rotation path.
+- Confirmed that SELECT traverses all 17 pages linearly; breadcrumb labels (SEQ, MIDI, OUT, USB, DEV, SYS) are visual group indicators, not category selectors. The page order and GLO/page-memory behavior are valid, but category switching has no direct path.
+- Recorded a candidate for the next UI design stage: a compact GLOBAL category index/jump using only existing controls, with no change to parameter pages, mappings, persistence, or GLO hold/tap behavior. No gesture is assigned yet; button collision and 240 × 240 layout must be audited first.
+- Details: [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md).
+- Documentation-only source audit. No firmware source, CI, build, screenshot, or physical-device verification changed or is claimed.
