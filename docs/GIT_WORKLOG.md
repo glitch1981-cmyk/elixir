@@ -64,3 +64,19 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 4. Keep commits small and descriptive.
 5. Update this worklog and the relevant screen specification after each meaningful milestone.
 6. Distinguish source inspection, successful compilation, automated tests, and physical-device verification. Never report one as another.
+
+
+## Build environment check — 2026-12-12
+
+Checked the execution environment available for this session before attempting a firmware build:
+
+- Host: Linux x86-64.
+- Python 3 is available; Pillow 12.3.0 and fontTools 4.63.0 are installed.
+- The default JieLi toolchain is absent: `~/.jieli/toolchain/pi32v2/bin/clang`.
+- The default AC79 SDK is absent: `~/fw-AC79_AIoT_SDK/cpu/wl82/tools/uboot.boot`.
+- Docker is not installed/available.
+- Direct GitHub access from the build container fails at DNS resolution, so the repository and vendor toolchain cannot be cloned/downloaded from this environment.
+
+Result: the documented build cannot be run here. No firmware build, render test, UI test, screenshot inspection, or device test was attempted or passed. The blocker is the missing vendor toolchain and SDK, with no available Docker or outbound network route.
+
+Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tested AC79 SDK installed (or when a working Docker/network environment is available). Then run the documented build and tests in order; do not change source merely to bypass missing build infrastructure.
