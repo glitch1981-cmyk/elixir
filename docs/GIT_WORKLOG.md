@@ -223,3 +223,15 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Recorded a candidate for the next UI design stage: a compact GLOBAL category index/jump using only existing controls, with no change to parameter pages, mappings, persistence, or GLO hold/tap behavior. No gesture is assigned yet; button collision and 240 × 240 layout must be audited first.
 - Details: [UI_GLOBAL_CONFIG_SCREEN.md](UI_GLOBAL_CONFIG_SCREEN.md).
 - Documentation-only source audit. No firmware source, CI, build, screenshot, or physical-device verification changed or is claimed.
+
+
+## Canonical working repository confirmed — 2026-12-12
+
+- The user confirmed that all Elixir UI analysis and implementation must take place in the user's clean fork, not in the separate Felucca BSP repository.
+- Canonical repository: `glitch1981-cmyk/elixir`, fork parent `dmajka/elixir`.
+- Canonical working branch: `ui-cleanup`. Its verified HEAD at this checkpoint is `cb44183d0b118f67c80aacd7e3e5bf527e718b38`.
+- Fork `main` remains at upstream baseline `e58a672d8c6dbde8c0fe045ea5236f81b97a30cd`. Compare `main...ui-cleanup`: 89 commits ahead, 0 behind. The existing UI branch already contains the screen inventories/proposals, worklog, host UI test workflow, and a small number of UI presentation changes; preserve this work and continue from the latest worklog entry rather than creating a duplicate branch or restarting the audit.
+- Current last documented design checkpoint: GLOBAL/CONFIG navigation discoverability audit. SELECT traverses 17 pages linearly; breadcrumbs are visual groups, not direct category selectors. A category index/jump remains only a candidate. No gesture has been approved; first audit every possible control collision and confirm a layout that fits 240×240.
+- The UI source branch has prior host-side UI/render CI results recorded in this worklog. Do not confuse those results with a proprietary JieLi firmware build or physical FM-1 verification.
+- From this checkpoint onward, all Elixir UI docs, tests and source changes belong in `glitch1981-cmyk/elixir:ui-cleanup`. Keep the original `dmajka/elixir` unchanged and keep Felucca BSP as a separate hardware foundation; do not use its analysis branch as the UI work repository.
+- This entry is documentation-only. No firmware source or behavior changed.
