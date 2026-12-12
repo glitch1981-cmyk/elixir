@@ -3551,11 +3551,24 @@ static void draw_card(uint32_t k, uint32_t p)
     /* Card labels/units can change while the parameter and raw value stay the same. Keep those display contexts
      * in the card signature: Grain remaps delay labels/units, RING changes the DJ filter's labels/units, and a
      * link's amount is formatted according to the selected link's effect. */
-    s = sig_add(s, par[PAR_FX_DELAY_TYPE] | (uint32_t)pfs.dj_ftype << 8);
+    s = sig_add(s, par[PAR_FX_DELAY_TYPE] | (uint32_t)pfs.dj_ftype << 8 | (uint32_t)fx.d_sync << 16);
     if (p == VP_LAMT) {
         const uint8_t *l = shown_pat()->link[ui.link & 7u];
         s = sig_add(s, ui.link | (uint32_t)l[0] << 8 | (uint32_t)l[1] << 16 | (uint32_t)l[2] << 24);
     }
+    if (p == PAR_ECHOREV)
+        s = sig_add(s, par[PAR_DLY_ROUTE] | (uint32_t)par[PAR_REV_FX] << 8);
+    if (p == VP_MKIT) {
+        char m[9];
+        uint32_t i;
+        mk_name(m);
+        for (i = 0; i < 8u; i++)
+            s = sig_add(s, (uint8_t)m[i]);
+    }
+    if (p == PAR_STEP_NOTE)
+        s = sig_add(s, sel_step()->note & NOTE_LOCK);
+    if (ui.mode == M_STEP && (p == PAR_P1_DEST || p == PAR_P2_DEST || p == PAR_P1_VAL))
+        s = sig_add(s, locks_sig());
     s = sig_add(s, ins[track_voice(ui.track)].type | (uint32_t)idle << 8);   /* (27a: the insert's knobs are named
                                                                               * by its type) */
     card_name(nm, sizeof nm, p);
