@@ -148,3 +148,12 @@ Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tes
 - Replaced the stale pending-verification note in `docs/UI_PERF_SCREEN.md` with the verified result from run #8 and the inspection of all 13 PERF/PERFORM screenshots.
 - No firmware source changed in this documentation-only update.
 - Next UI design gate: audit the panel input event model and the complete button press/release contract before assigning any focused-parameter-view gesture. Encoder press is not available; no existing shortcut may be silently repurposed.
+
+
+## PERF page-marker wording — 2026-12-12
+
+- Source audit of `firmware/src/panel.c` and `firmware/hal/fm1_input.h` confirmed that SELECT is a rotary encoder role; the physical SEL button is a separate matrix button mapped to SOUND's filter group.
+- The previous PERF title marker `SEL` was therefore ambiguous. Changed both PERF title-rendering cases to `PG`, which labels the page counter rather than implying a button action.
+- Source commit: `f93bb59dfb000b7878fc299b35b6399f8545a641`.
+- No input handling, encoder mapping, button mapping, navigation, parameter data, or DSP changed. CI and screenshots are pending.
+- Input hardware audit: the FM-1 HAL defines seven quadrature encoders and a separate debounced key/button matrix; encoder signals are decoded as rotation steps, with no encoder-press event exposed. Focus-view navigation must therefore use an existing panel button only if a collision-free gesture is proven; otherwise retain ordinary four-card editing and do not invent an encoder click.
