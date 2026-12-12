@@ -80,3 +80,15 @@ Checked the execution environment available for this session before attempting a
 Result: the documented build cannot be run here. No firmware build, render test, UI test, screenshot inspection, or device test was attempted or passed. The blocker is the missing vendor toolchain and SDK, with no available Docker or outbound network route.
 
 Resume when a Linux x86-64 build host has the JieLi pi32v2 toolchain and the tested AC79 SDK installed (or when a working Docker/network environment is available). Then run the documented build and tests in order; do not change source merely to bypass missing build infrastructure.
+
+## Standalone UI/render CI — 2026-12-12
+
+- Added `.github/workflows/ui-tests.yml` on `ui-cleanup`.
+- The workflow runs on pushes to `ui-cleanup` and supports manual dispatch.
+- It provisions Ubuntu 24.04 font dependencies, installs Python Pillow/fontTools, runs `tools/gen.sh`, compiles and runs `tests/ui_test.c` and `tests/render_test.c`.
+- UI captures (240 × 240 PPM) and test logs are uploaded as the `elixir-ui-test-results` artifact for 14 days, including on failure.
+- This workflow deliberately does not attempt the proprietary JieLi firmware build or installation. It provides an independent host-side validation path for the renderer, UI interactions, and audio render tests.
+- Workflow commit: `2ea7d78a1e6c4490265b13167ad3d2a30b01cba8`.
+- The workflow has been added but its first GitHub Actions run has not yet been inspected; do not treat the tests as passed until the run completes and its logs/artifact are reviewed.
+- Next: inspect the Actions run for this commit, fix any environment or test failures without changing sound behavior, then review the generated screen captures.
+
