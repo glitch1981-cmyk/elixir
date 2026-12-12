@@ -1,6 +1,6 @@
 # FX screen family — interface specification
 
-**Status:** source-audited; first navigation clarity change implemented.  
+**Status:** source-audited; send-page ownership cue implemented and host-side UI/render CI verified (run #19).  
 **Branch:** `ui-cleanup`  
 **Scope:** display and navigation labels only. Preserve the FX engine, routing, parameter meanings, values, and encoder mappings.
 
@@ -78,3 +78,11 @@ Inspected `firmware/src/ui.c`, `firmware/src/ui_draw.c`, and `firmware/src/ui_vi
 The FX mode retains its existing send pages and all four editable cards. Their titles now begin with `MIX:` (`MIX: FX SEND`, `MIX: DELAY SEND`, `MIX: REVERB SEND`, with the existing 1/2 and 2/2 suffixes). This makes the shared MIX ownership visible while the user is browsing effect processing in FX.
 
 The change is title text only. FX send pages remain available and editable; MIX retains its matching channel-oriented pages. No page order, parameter array, routing, encoder mapping, DSP, or button behavior changed. Host-side UI/render verification is pending.
+
+
+## Send-page ownership cue — verification — 2026-12-12
+
+- Source commit `e909204ca0dec38d13a4cdb035fac3a5a14593dd` passed GitHub Actions run #19: https://github.com/glitch1981-cmyk/elixir/actions/runs/48998342756. The run tested the exact source SHA.
+- Resource generation, `ui_test`, `render_test`, and artifact upload all completed successfully. `ui_test.log` ends with `ui_test: ok (357 shots)`; `render_test.log` ends with `render_test: ok`.
+- Downloaded artifact `elixir-ui-test-results` (ID `16626298493`): 357 PPM captures plus both logs. Reviewed the FX send, mixer send, and routing captures at 240 × 240. The `MIX:` send-page title is legible; no clipping or overlap was visible in the reviewed pages.
+- This verifies host-side UI/render behavior only. The proprietary JieLi firmware build, installation, and physical FM-1 verification remain outstanding.
