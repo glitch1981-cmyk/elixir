@@ -1998,20 +1998,12 @@ static void draw_crumbs(void)
     cv_blit(0, BODY_Y);
 }
 
-/* the sound page's body: 30: the section's picture (ui_viz.c); below it, in its own region (SOUND_STRIP), the track's
- * steps in the shown bar, so the playhead redraws only them */
-static void draw_focus_parameter(uint32_t p);
+/* the sound page's body: keep the section's native picture (ui_viz.c) visible while
+ * editing; the active encoder is identified by its card, and sound_sig() redraws the
+ * visual when its source parameters change. The step strip remains in its own region. */
 static void draw_sound(int32_t y0)
 {
-    uint16_t pp[4];
     (void)y0;
-    if (!ux_still && ui.hot_sound && ui.hot && ui.hot <= 4u) {
-        page_params(pp);
-        if (pp[ui.hot - 1u] != VP_NONE) {
-            draw_focus_parameter(pp[ui.hot - 1u]);
-            return;
-        }
-    }
     draw_sound_viz();
 }
 static void draw_sound_strip(void)
@@ -3499,50 +3491,6 @@ static void card_value(char *b, uint32_t n, uint32_t p, uint32_t v)
         put_int(b, (int32_t)v);
 }
 
-static void draw_focus_parameter(uint32_t p)
-{
-    char nm[40], value[24], lo[24], hi[24], range[56], slot[12];
-    uint32_t val, mn = vp_min(p), mx = vp_max(p), k = ui.hot - 1u;
-    int lock = 0;
-    if (ui.held_step >= 0 && par_lockable(p)) {
-        int32_t g = lk_get(shown_pat(), ui.track, (uint32_t)ui.held_step, par_to_autodest(p));
-        if (g >= 0) {
-            val = (uint32_t)g;
-            lock = 1;
-        } else {
-            val = vp_get(p);
-        }
-    } else {
-        val = vp_get(p);
-    }
-    if (p < NPAR) {
-        put_str(nm, par_name(p), sizeof nm);
-        if (!nm[0])
-            card_name(nm, sizeof nm, p);
-    } else {
-        card_name(nm, sizeof nm, p);
-    }
-    card_value(value, sizeof value, p, val);
-    card_value(lo, sizeof lo, p, mn);
-    card_value(hi, sizeof hi, p, mx);
-    put_str(range, lo, sizeof range);
-    put_str(range + str_len(range), "  -  ", sizeof range - str_len(range));
-    put_str(range + str_len(range), hi, sizeof range - str_len(range));
-    put_str(slot, "KNOB ", sizeof slot);
-    put_int(slot + 5, (int32_t)k + 1);
-    cv_begin(240, SOUND_VIZ_H - CRUMB_H, T_BG);
-    cv_rrect(8, 4, 224, 88, 7, T_SURF, T_BG);
-    cv_text_in(18, 10, 204, &AF_S, slot, T_THEME, T_SURF);
-    cv_text_fit(18, 27, &AF_M, nm, T_TEXT, T_SURF, 204);
-    cv_text_fit(18, 43, &AF_L, value, lock ? T_ACCENT : T_THEME, T_SURF, 204);
-    cv_text_in(18, 73, 204, &AF_S, range, T_MID, T_SURF);
-    if (mx > mn) {
-        int32_t w = (int32_t)((val - mn) * 188u / (mx - mn));
-        cv_rect(18, 88, 188, 3, T_LINE);
-        cv_rect(18, 88, w, 3, lock ? T_ACCENT : T_THEME);
-    }
-    cv_blit(0, BODY_Y + CRUMB_H);
-}
 static void draw_card(uint32_t k, uint32_t p)
 {
     char nm[24], v[24];
