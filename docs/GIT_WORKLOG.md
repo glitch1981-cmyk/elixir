@@ -107,3 +107,13 @@ Begin a source-level audit of the original UI architecture on this exact baselin
 - Left the hint placement undecided. The proposal must compare restrained existing-renderer options and verify screenshots rather than forcing a new permanent help row.
 - MUTE/SOLO input behavior remains out of scope and unchanged.
 - No firmware source changes.
+
+
+
+## 2026-12-12 — Cosmetic UI proposal prepared
+
+- Consolidated the completed UI audit into `docs/UI_COSMETIC_PROPOSAL.md`.
+- Priorities: (P1) normal-state MUTE discoverability in MIXER/CONFIG; (P2) clarify the shared meaning of title/group/page indicators without forcing a universal breadcrumb model; (P3) only evidence-backed wording consistency fixes.
+- Defined strict UI-only boundaries, screenshot/test acceptance criteria, small reversible implementation steps and an explicit approval gate.
+- The proposal is documentation only. No firmware source changes are authorized or made.
+- Await user approval before any implementation.
