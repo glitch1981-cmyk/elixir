@@ -8,8 +8,8 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Working branch: `ui-cleanup`
 - Protected branch: `main` — do not modify or merge into it without explicit approval.
 - Upstream reference: https://github.com/dmajka/elixir
-- Current focus: complete the FX screen family, then continue with MIX and the remaining approved screen order.
-- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md) and [UI_FX_SCREEN.md](UI_FX_SCREEN.md).
+- Current focus: PERF is the next screen family after the completed SOUND, FX, and MIX source audits.
+- Screen specifications: [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md), [UI_FX_SCREEN.md](UI_FX_SCREEN.md), and [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md).
 
 ## Approved interface rules
 
@@ -32,6 +32,8 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Implementation details and verification limits are recorded in [UI_PART_SOUND_SCREEN.md](UI_PART_SOUND_SCREEN.md).
 - Audited the FX page list, parameter mappings, native visualizers, and partial-redraw signature. Renamed the final breadcrumb group from `SND` to `MIX` because it contains routing and all send pages.
 - Added [UI_FX_SCREEN.md](UI_FX_SCREEN.md) with the source-grounded page map and constraints. FX label commit: `f3ef8320396925c41c53222d11e0b8ca7e2cd054`; FX specification commit: `a53d47a9f688c5b78912cbfa9a9e9c092c242866`.
+- Audited all ten MIXER pages and their four-encoder mappings, bar/pan visualization, live voice peak marker, and partial-redraw signature. Updated only page titles so second pages disclose the global FX, reverb, delay, master, wet, and output controls they contain.
+- Added [UI_MIX_SCREEN.md](UI_MIX_SCREEN.md). MIX title commits: `4ebfff7f0411023b9be2bd756333bbf3092b5481` and `4f1fff0c1326cdb86618612db00a3dc82a7ebc42`; MIX specification commit: `2841602df2c6da6a3c0cefaa5d433d1d903660e4`.
 - SOUND signature fix commit: `3f6b21412a7b11dbd093a17d4df16253a0770301`; SOUND audit documentation commit: `131f2f17b5ac91c48bf162c06360f0c14166a92e`.
 
 ## Verification status
@@ -39,7 +41,7 @@ When the user says **"Гит" / "Git"**, resume this project from this file and 
 - Source changes were committed to `ui-cleanup`.
 - Firmware compilation and physical-device testing have **not** been performed. GitHub Actions has no status checks for these commits; the repository release workflow runs only on `v*` tags, so do not create a tag merely to trigger a release build.
 - No local firmware build environment is available in this workflow. Do not claim compilation or tests passed.
-- Next step: continue the FX family implementation only where source audit identifies a concrete usability issue; otherwise move to MIX. Arrange a real firmware build and device verification before treating the UI work as finished.
+- Next step: audit PERF pages, controls, contextual parameter cards, and redraw dependencies. Keep the current page/parameter mappings intact. Arrange a real firmware build and device verification before treating the UI work as finished.
 
 ## Working rules
 
